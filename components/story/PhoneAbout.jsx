@@ -127,7 +127,8 @@ class PhoneAbout extends React.Component {
 <p style={{margin: "0"}}>From Pekanbaru and Tangerang we supply government projects, businesses, retailers and plantations across Indonesia, and export to six Asian markets.</p>
 </div>
 </div>
-<div ref={v.setStats} className="stats" style={{marginTop: "24px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px"}}>
+<h2 className="h2" style={{marginTop: "32px", fontSize: "26px"}}>Humatindo <b>at a glance</b></h2>
+<div ref={v.setStats} className="stats" style={{marginTop: "18px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px"}}>
 {(v.stats || []).map((s, s_i1) => (<React.Fragment key={s_i1}><div className="stat"><span className="v tnum">{s.v}</span><span className="l">{s.l}</span></div></React.Fragment>))}
 </div>
 <figure style={{margin: "24px 0 0", display: "flex", flexDirection: "column", gap: "10px"}}>
@@ -136,23 +137,22 @@ class PhoneAbout extends React.Component {
 </figure>
 </section>
 
-<section aria-labelledby="m-why-title" style={{marginTop: "56px", paddingTop: "56px", paddingBottom: "48px", background: "#06254F", color: "#fff"}}>
+<section id="m-origin" aria-labelledby="m-origin-title" className="px" style={{paddingTop: "56px", scrollMarginTop: "80px"}}>
+<div className="t2" style={{display: "flex", flexDirection: "column", gap: "18px"}}>
+<div style={{display: "flex", flexDirection: "column", gap: "16px"}}><p className="eb">Our origin</p><h2 id="m-origin-title" className="h2">It began with a rock <b>beneath Sumatra.</b></h2></div>
+<p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.7"}}>Humatindo was established in Riau in January 2016 on a simple conviction: Indonesia's own geology holds an answer to its soil challenges. Sumatran lignite and leonardite are rich in humic substances, the organic matter that keeps healthy soil alive.</p>
+</div>
+</section>
+
+<section id="m-science" aria-labelledby="m-bf-title" style={{scrollMarginTop: "80px", marginTop: "56px", paddingTop: "56px", paddingBottom: "48px", background: "#06254F", color: "#fff"}}>
 <div className="px" style={{display: "flex", flexDirection: "column", gap: "16px"}}>
-<p className="eb lt">Why humic substances</p>
-<h2 id="m-why-title" className="h2" style={{color: "#fff"}}>Tropical rain washes nutrients away. <b>Humic substances hold them in.</b></h2>
-</div>
-<div className="car" ref={v.setWhy} onScroll={v.onWhy} style={{marginTop: "24px"}}>
-{(v.why || []).map((w, w_i2) => (<React.Fragment key={w_i2}>
-<article style={{display: "flex", flexDirection: "column", gap: "12px", padding: "22px 20px", minHeight: "260px", borderRadius: "22px", background: "rgba(255,255,255,.07)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,.14)"}}>
-<span className="tnum" style={{fontSize: "40px", fontWeight: "300", lineHeight: "1", color: "#7FD3FF"}}>{w.n}</span>
-<h3 style={{margin: "0", fontSize: "22px", fontWeight: "500"}}>{w.t}</h3>
-<p style={{margin: "0", fontSize: "15px", lineHeight: "1.65", color: "rgba(255,255,255,.82)"}}>{w.b}</p>
-</article>
-</React.Fragment>))}
-</div>
-<div className="px" style={{marginTop: "18px", display: "flex", alignItems: "center", justifyContent: "space-between"}}>
-<div className="dots">{(v.whyDots || []).map((d, d_i3) => (<React.Fragment key={d_i3}><span className={d}></span></React.Fragment>))}</div>
-<span style={{fontSize: "13px", color: "rgba(255,255,255,.7)"}}>Swipe to read</span>
+<p className="eb lt">APH</p>
+<h2 id="m-bf-title" className="h2" style={{color: "#fff"}}><b>Business Foundation</b></h2>
+<ol style={{listStyle: "none", margin: "8px 0 0", padding: "0", borderBottom: "1px solid rgba(255,255,255,.18)"}}>
+<li style={{display: "flex", flexDirection: "column", gap: "10px", padding: "22px 0", borderTop: "1px solid rgba(255,255,255,.18)"}}><span className="tnum" style={{fontSize: "34px", fontWeight: "300", lineHeight: "1", color: "#7FD3FF"}}>01</span><h3 style={{margin: "0", fontSize: "21px", lineHeight: "1.25", fontWeight: "500", color: "#fff"}}>Business integration</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.65", color: "rgba(255,255,255,.82)"}}>Regenerative agriculture requires more than just quality products. It demands innovation, partnerships, and distribution systems capable of consistently delivering solutions to consumers. Driven by this conviction, PT Artha Prima Humatindo (APH) has built a business foundation that integrates research, production, distribution, and technical services to support agriculture in Indonesia and around the world.</p><span style={{display: "inline-flex", alignSelf: "flex-start", alignItems: "center", minHeight: "32px", padding: "0 14px", borderRadius: "999px", boxShadow: "inset 0 0 0 1px rgba(127,211,255,.5)", fontSize: "13px", fontWeight: "500", color: "#9FE0FF"}}>Business integration</span></li>
+<li style={{display: "flex", flexDirection: "column", gap: "10px", padding: "22px 0", borderTop: "1px solid rgba(255,255,255,.18)"}}><span className="tnum" style={{fontSize: "34px", fontWeight: "300", lineHeight: "1", color: "#7FD3FF"}}>02</span><h3 style={{margin: "0", fontSize: "21px", lineHeight: "1.25", fontWeight: "500", color: "#fff"}}>Market Segments and Reach</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.65", color: "rgba(255,255,255,.82)"}}>APH operates through five main business segments: Government Projects, Business-to-Business (B2B), Retail/Free Market, Plantation, and Export. APH has established partnerships with various agribusiness and agrochemical companies. Our products are distributed throughout Indonesia—spanning Sumatra, Java, Kalimantan, and Sulawesi—and are expanding into Asian markets such as Malaysia, Thailand, Vietnam, the Philippines, Bangladesh, Sri Lanka, and Japan.</p><span style={{display: "inline-flex", alignSelf: "flex-start", alignItems: "center", minHeight: "32px", padding: "0 14px", borderRadius: "999px", boxShadow: "inset 0 0 0 1px rgba(127,211,255,.5)", fontSize: "13px", fontWeight: "500", color: "#9FE0FF"}}>Partnerships and expansion</span></li>
+<li style={{display: "flex", flexDirection: "column", gap: "10px", padding: "22px 0", borderTop: "1px solid rgba(255,255,255,.18)"}}><span className="tnum" style={{fontSize: "34px", fontWeight: "300", lineHeight: "1", color: "#7FD3FF"}}>03</span><h3 style={{margin: "0", fontSize: "21px", lineHeight: "1.25", fontWeight: "500", color: "#fff"}}>Portfolio and Product Development</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.65", color: "rgba(255,255,255,.82)"}}>Through an ever-evolving product portfolio, APH provides comprehensive solutions for a wide range of crop cultivation needs. Our BIOSTIMULANT range includes both Premium and Standard Formulations, alongside ORGANIC FERTILIZERS. Every product is developed to enhance fertilizer use efficiency, support soil and plant health, and help boost agricultural productivity.</p><span style={{display: "inline-flex", alignSelf: "flex-start", alignItems: "center", minHeight: "32px", padding: "0 14px", borderRadius: "999px", boxShadow: "inset 0 0 0 1px rgba(127,211,255,.5)", fontSize: "13px", fontWeight: "500", color: "#9FE0FF"}}>Agricultural product innovation</span></li>
+</ol>
 </div>
 </section>
 
@@ -163,13 +163,14 @@ class PhoneAbout extends React.Component {
 </div>
 </section>
 
-<section aria-labelledby="m-mis-title" className="px" style={{paddingTop: "48px"}}>
+<section id="m-commitment" aria-labelledby="m-mis-title" className="px" style={{paddingTop: "48px", scrollMarginTop: "80px"}}>
 <p className="eb">Our mission</p>
 <h2 id="m-mis-title" className="h2" style={{marginTop: "14px", fontSize: "28px"}}>Four commitments <b>we hold ourselves to.</b></h2>
+<div style={{marginTop: "18px", position: "relative", height: "260px", borderRadius: "22px", overflow: "hidden", background: "#b9c8a4"}}><img src="/img/farmer-tree.jpg" alt="A smiling farmer reaching up to tend the branches of a fruit tree" loading="lazy" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 60%"}} /></div>
 <div style={{marginTop: "18px", borderBottom: "1px solid rgba(6,37,79,.12)"}}>
-{(v.missions || []).map((m, m_i4) => (<React.Fragment key={m_i4}>
+{(v.missions || []).map((m, m_i2) => (<React.Fragment key={m_i2}>
 <div className="acc">
-<button type="button" className="acc-b" aria-expanded={m.open} onClick={m.toggle}><span className="n tnum">{m.n}</span>{m.t}<span className="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></button>
+<button type="button" className="acc-b" aria-expanded={m.open} onClick={m.toggle}><span className="n tnum">{m.n}</span>{m.t}<span className="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></span></button>
 {(m.open) ? (<><p className="acc-p in" style={{animationDuration: ".45s"}}>{m.b}</p></>) : null}
 </div>
 </React.Fragment>))}
@@ -181,18 +182,31 @@ class PhoneAbout extends React.Component {
 <h2 id="m-q-title" className="h2">Certified quality, <b>local innovation.</b></h2>
 <div style={{display: "flex", alignItems: "center", gap: "14px", padding: "14px", borderRadius: "18px", background: "#fff"}}><img src="/img/iso-sgs.webp" alt="SGS ISO 9001 system certification" style={{width: "56px", height: "56px", objectFit: "contain", flex: "none"}} /><p style={{margin: "0", fontSize: "14.5px", lineHeight: "1.55"}}>Quality management certified to ISO 9001:2015 by SGS.</p></div>
 <div className="seg" role="tablist" aria-label="Quality and innovation">
-{(v.qTabs || []).map((q, q_i5) => (<React.Fragment key={q_i5}><button type="button" role="tab" className={q.cls} aria-selected={q.on} onClick={q.pick}>{q.t}</button></React.Fragment>))}
+{(v.qTabs || []).map((q, q_i3) => (<React.Fragment key={q_i3}><button type="button" role="tab" className={q.cls} aria-selected={q.on} onClick={q.pick}>{q.t}</button></React.Fragment>))}
 </div>
 <ul role="tabpanel" style={{listStyle: "none", margin: "0", padding: "0", borderBottom: "1px solid rgba(6,37,79,.12)"}}>
-{(v.qItems || []).map((i, i_i6) => (<React.Fragment key={i_i6}><li className="tick in" style={{animationDuration: ".45s"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0070AC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{i}</li></React.Fragment>))}
+{(v.qItems || []).map((i, i_i4) => (<React.Fragment key={i_i4}><li className="tick in" style={{animationDuration: ".45s"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0070AC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{i}</li></React.Fragment>))}
 </ul>
+</section>
+
+<section id="m-reach" aria-labelledby="m-reach-title" className="px" style={{paddingTop: "56px", scrollMarginTop: "80px", display: "flex", flexDirection: "column", gap: "18px"}}>
+<p className="eb">Our reach</p>
+<h2 id="m-reach-title" className="h2">From Riau <b>to the rest of Asia.</b></h2>
+<p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.7"}}>Our products are used across Indonesia's main islands and travel to growers in six export markets, through partnerships with agribusiness and agrochemical companies.</p>
+<h3 style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#57504D"}}>Across Indonesia</h3>
+<ul style={{listStyle: "none", margin: "0", padding: "0", display: "flex", flexWrap: "wrap", gap: "8px"}}><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Sumatra</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Java</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Kalimantan</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Sulawesi</li></ul>
+<h3 style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#57504D"}}>Export markets</h3>
+<ul style={{listStyle: "none", margin: "0", padding: "0", display: "flex", flexWrap: "wrap", gap: "8px"}}><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Malaysia</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Thailand</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Vietnam</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>the Philippines</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Bangladesh</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Sri Lanka</li></ul>
+<h3 style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#57504D"}}>Who we work with</h3>
+<ul style={{listStyle: "none", margin: "0", padding: "0", display: "flex", flexWrap: "wrap", gap: "8px"}}><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Government projects</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Business-to-business</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Retail and open market</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Plantations</li><li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Export partners</li></ul>
 </section>
 
 <section aria-labelledby="m-apri-title" className="px" style={{paddingTop: "56px"}}>
 <div style={{position: "relative", overflow: "hidden", borderRadius: "26px", background: "#E6F1F8", padding: "26px 22px 0", display: "flex", flexDirection: "column", gap: "12px"}}>
-<p className="eb">Coming soon on Google Play</p>
+<p className="eb">Available on Google Play</p>
 <h2 id="m-apri-title" className="h2" style={{fontSize: "30px"}}>APRI, <b>Humatindo Loyalty.</b></h2>
 <p style={{margin: "0", fontSize: "15px", lineHeight: "1.6"}}>A loyalty app for our growers and partners, with APRI as your guide.</p>
+<a href="https://play.google.com/store/apps/details?id=com.humatindo.loyalty" target="_blank" rel="noopener" aria-label="Get APRI, Humatindo Loyalty, on Google Play" style={{alignSelf: "flex-start", display: "inline-block", lineHeight: "0", marginLeft: "-3px"}}><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" style={{height: "56px", width: "auto", display: "block"}} /></a>
 <img className="float" src="/img/apri-hi.webp" alt="APRI, the Humatindo character, waving" style={{alignSelf: "center", height: "260px", width: "auto", display: "block"}} />
 </div>
 </section>
@@ -201,7 +215,7 @@ class PhoneAbout extends React.Component {
 <p className="eb">Where to find us</p>
 <h2 id="m-off-title" className="h2">From Riau to Banten, <b>and beyond.</b></h2>
 <div className="t2" style={{display: "flex", flexDirection: "column", gap: "12px"}}>
-{(v.offices || []).map((o, o_i7) => (<React.Fragment key={o_i7}>
+{(v.offices || []).map((o, o_i5) => (<React.Fragment key={o_i5}>
 <article style={{padding: "20px", borderRadius: "22px", background: "#fff", boxShadow: "0 16px 34px -28px rgba(6,37,79,.5)", display: "flex", flexDirection: "column", gap: "12px"}}>
 <h3 style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#0070AC"}}>{o.t}</h3>
 <p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#06254F"}}>{o.a}</p>
@@ -218,9 +232,9 @@ class PhoneAbout extends React.Component {
 <footer className="px" style={{paddingTop: "48px", paddingBottom: "24px"}}>
 <img src="/img/logo-full.webp" alt="PT Artha Prima Humatindo — Leading in biostimulant and organic fertilizer" style={{width: "170px", height: "auto", display: "block"}} />
 <div style={{marginTop: "24px", borderBottom: "1px solid rgba(6,37,79,.1)"}}>
-{(v.foot || []).map((f, f_i8) => (<React.Fragment key={f_i8}>
-<button type="button" className="flb" aria-expanded={f.open} onClick={f.toggle}>{f.t}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{transform: `rotate(${f.rot}deg)`, transition: "transform .3s"}}><path d="M6 9l6 6 6-6"></path></svg></button>
-{(f.open) ? (<><div className="in" style={{paddingBottom: "10px", animationDuration: ".4s"}}>{(f.links || []).map((l, l_i9) => (<React.Fragment key={l_i9}><a className="fl" href={l.h} target={l.tg} rel="noopener">{l.t}</a></React.Fragment>))}</div></>) : null}
+{(v.foot || []).map((f, f_i6) => (<React.Fragment key={f_i6}>
+<button type="button" className="flb" aria-expanded={f.open} onClick={f.toggle}>{f.t}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{transform: `rotate(${f.rot}deg)`, transition: "transform .3s"}}><path d="M6 9l6 6 6-6" /></svg></button>
+{(f.open) ? (<><div className="in" style={{paddingBottom: "10px", animationDuration: ".4s"}}>{(f.links || []).map((l, l_i7) => (<React.Fragment key={l_i7}><a className="fl" href={l.h} target={l.tg} rel="noopener">{l.t}</a></React.Fragment>))}</div></>) : null}
 </React.Fragment>))}
 </div>
 <div style={{marginTop: "20px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "12.5px", color: "#57504D"}}>

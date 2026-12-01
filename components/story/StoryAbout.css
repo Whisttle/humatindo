@@ -38,6 +38,7 @@
 .story-about .eb.lt{color:#7FD3FF}
 .story-about .stat{display:flex;flex-direction:column;gap:10px;padding:28px 0 0;border-top:2px solid #06254F}
 .story-about .row{display:grid;grid-template-columns:80px minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid rgba(6,37,79,.12)}
+.story-about .place{font-size:clamp(28px,3.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:300}
 .story-about .tick{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid rgba(6,37,79,.12);font-size:16px;line-height:1.5;color:#06254F;font-weight:500}
 .story-about .fl{display:flex;align-items:center;min-height:36px;color:#342C2A;text-decoration:none;font-size:14.5px}
 .story-about .fl:hover{color:#30318C}

@@ -3,12 +3,13 @@
 /* Generated from the design canvas (StoryProducts.dc.html). */
 import React from 'react';
 import Nav from './Nav';
+import '../../lib/hm-catalog';
 import './StoryProducts.css';
 
 class StoryProducts extends React.Component {
   constructor(...a) {
     super(...a);
-    this.state = { lang: 'en', menu: false, ckOpen: false, ckPrefs: false, prefs: { analytics: false, marketing: false }, line: 'all', crop: 'all', q: '', open: null, fx: 0 };
+    this.state = { lang: 'en', menu: false, ckOpen: false, ckPrefs: false, prefs: { analytics: false, marketing: false }, line: 'all', crops: [], q: '', open: null, fx: 0 };
     this.setRoot = (el) => { this.root = el; };
     this.setCloseBtn = (el) => { this.closeBtn = el; };
   }
@@ -133,7 +134,7 @@ class StoryProducts extends React.Component {
         crops: { all: 'All crops', food: 'Food crops', horti: 'Horticulture', fruit: 'Fruit', plantation: 'Plantation', palm: 'Palm family' },
         withK: { amino: 'amino complex', p: 'phosphate', zn: 'zinc', cu: 'copper', fe: 'iron', b: 'boron', mn: 'manganese', si: 'mono-silicate', ca: 'calcium', k: 'potassium', aa: 'amino acids', fulvic: 'fulvic acid', ha: 'humic acid', fa: 'fulvic acid' },
         compK: { humicC: 'Humic compounds', ha: 'Humic acid', fa: 'Fulvic acid', amino: 'Amino complex', si: 'Monosilicic acid Si(OH)₄' },
-        f: { lineLabel: 'Product line', cropLabel: 'Crop', search: 'Search products', searchPh: 'Search by name or crop…', results: 'products', gridLabel: 'Product list', withPre: 'With ', view: 'View details:', sheetLong: 'Request the product sheet', back: 'Back to products', close: 'Close', crops: 'Target crops', use: 'How to use', comp: 'Composition', compNote: 'Full composition and registration details are in the product sheet. Request it and our team will send it on WhatsApp.', emptyH: 'No products match these filters', emptyB: 'Try another crop or clear the filters.', clear: 'Clear filters' },
+        f: { filterH: 'Find a product for your crop', allSub: 'Show every product', cropsN: 'crops', cropN: 'crop', chosen: 'Selected:', selectedN: 'selected', multiHint: 'Pick one or more crops. Products that suit any of them are shown.', showing: 'Showing', of: 'of', for: 'for', lineLabel: 'Product line', cropLabel: 'Crop', search: 'Search products', searchPh: 'Search by name or crop…', results: 'products', gridLabel: 'Product list', withPre: 'With ', view: 'View product page:', sheetLong: 'Request the product sheet', back: 'Back to products', close: 'Close', crops: 'Target crops', use: 'How to use', comp: 'Composition', compNote: 'Full composition and registration details are in the product sheet. Request it and our team will send it on WhatsApp.', emptyH: 'No products match these filters', emptyB: 'Try another crop or clear the filters.', clear: 'Clear filters' },
         req: { h: 'Not sure which product fits your land?', b: 'Start with the crop and its stage of growth. Tell us on WhatsApp and we will recommend a formula and send the product sheet.', wa: 'Chat on WhatsApp' },
         footer: { brief: 'Long-term agricultural solutions that protect and restore farmland, and reduce reliance on synthetic fertilizers for more fertile soil and productive harvests.', explore: 'Explore', hq: 'Head office & factory', branch: 'Branch warehouse', contact: 'Contact', cert: 'ISO 9001 · SGS', rights: 'All rights reserved.', privacy: 'Privacy policy', cookies: 'Cookie settings' },
         ck: { title: 'We value your privacy', body: 'We use necessary cookies to run this site. With your permission we also use analytics and advertising cookies, including Google Ads, to understand visits and measure our campaigns.', accept: 'Accept all', reject: 'Reject optional', manage: 'Manage preferences', save: 'Save choices', nec: 'Necessary', necD: 'Security, language and consent settings.', always: 'Always on', ana: 'Analytics', anaD: 'Anonymous visit statistics.', mkt: 'Marketing', mktD: 'Google Ads conversion and remarketing.' },
@@ -148,7 +149,7 @@ class StoryProducts extends React.Component {
         crops: { all: 'Semua tanaman', food: 'Tanaman pangan', horti: 'Hortikultura', fruit: 'Buah-buahan', plantation: 'Perkebunan', palm: 'Famili palma' },
         withK: { amino: 'amino kompleks', p: 'fosfat', zn: 'seng', cu: 'tembaga', fe: 'besi', b: 'boron', mn: 'mangan', si: 'mono-silikat', ca: 'kalsium', k: 'kalium', aa: 'asam amino', fulvic: 'asam fulvat', ha: 'asam humat', fa: 'asam fulvat' },
         compK: { humicC: 'Senyawa humat', ha: 'Asam humat', fa: 'Asam fulvat', amino: 'Amino kompleks', si: 'Asam monosilikat Si(OH)₄' },
-        f: { lineLabel: 'Lini produk', cropLabel: 'Tanaman', search: 'Cari produk', searchPh: 'Cari nama atau tanaman…', results: 'produk', gridLabel: 'Daftar produk', withPre: 'Dengan ', view: 'Lihat detail:', sheetLong: 'Minta lembar produk', back: 'Kembali ke produk', close: 'Tutup', crops: 'Sasaran tanaman', use: 'Cara pakai', comp: 'Komposisi', compNote: 'Komposisi lengkap dan informasi izin edar ada di lembar produk. Minta lembar produk dan tim kami akan mengirimkannya via WhatsApp.', emptyH: 'Tidak ada produk yang cocok', emptyB: 'Coba tanaman lain atau hapus filter.', clear: 'Hapus filter' },
+        f: { filterH: 'Cari produk untuk tanaman Anda', allSub: 'Tampilkan semua produk', cropsN: 'tanaman', cropN: 'tanaman', chosen: 'Dipilih:', selectedN: 'dipilih', multiHint: 'Pilih satu atau beberapa tanaman. Produk yang cocok untuk salah satunya akan ditampilkan.', showing: 'Menampilkan', of: 'dari', for: 'untuk', lineLabel: 'Lini produk', cropLabel: 'Tanaman', search: 'Cari produk', searchPh: 'Cari nama atau tanaman…', results: 'produk', gridLabel: 'Daftar produk', withPre: 'Dengan ', view: 'Lihat halaman produk:', sheetLong: 'Minta lembar produk', back: 'Kembali ke produk', close: 'Tutup', crops: 'Sasaran tanaman', use: 'Cara pakai', comp: 'Komposisi', compNote: 'Komposisi lengkap dan informasi izin edar ada di lembar produk. Minta lembar produk dan tim kami akan mengirimkannya via WhatsApp.', emptyH: 'Tidak ada produk yang cocok', emptyB: 'Coba tanaman lain atau hapus filter.', clear: 'Hapus filter' },
         req: { h: 'Belum yakin produk mana yang cocok untuk lahan Anda?', b: 'Mulai dari tanaman dan fase pertumbuhannya. Ceritakan lewat WhatsApp, kami akan merekomendasikan formula dan mengirimkan lembar produknya.', wa: 'Chat via WhatsApp' },
         footer: { brief: 'Solusi pertanian jangka panjang untuk menjaga dan memperbaiki kualitas lahan, serta menurunkan pemakaian pupuk sintetis demi kesuburan tanah dan produktivitas panen.', explore: 'Jelajahi', hq: 'Kantor pusat & pabrik', branch: 'Gudang cabang', contact: 'Kontak', cert: 'ISO 9001 · SGS', rights: 'Hak cipta dilindungi.', privacy: 'Kebijakan privasi', cookies: 'Pengaturan cookie' },
         ck: { title: 'Kami menghargai privasi Anda', body: 'Kami menggunakan cookie yang diperlukan agar situs ini berjalan. Dengan izin Anda, kami juga menggunakan cookie analitik dan iklan, termasuk Google Ads, untuk memahami kunjungan dan mengukur kampanye kami.', accept: 'Terima semua', reject: 'Tolak opsional', manage: 'Atur preferensi', save: 'Simpan pilihan', nec: 'Diperlukan', necD: 'Keamanan, bahasa, dan pengaturan persetujuan.', always: 'Selalu aktif', ana: 'Analitik', anaD: 'Statistik kunjungan anonim.', mkt: 'Pemasaran', mktD: 'Konversi dan remarketing Google Ads.' },
@@ -176,11 +177,17 @@ class StoryProducts extends React.Component {
         toggleAna: () => this.setState((s) => ({ prefs: Object.assign({}, s.prefs, { analytics: !s.prefs.analytics }) })),
         toggleMkt: () => this.setState((s) => ({ prefs: Object.assign({}, s.prefs, { marketing: !s.prefs.marketing }) })),
         onQ: (ev) => { const v = ev.target.value; this.setState((s) => ({ q: v, fx: s.fx + 1 })); },
-        clearAll: () => this.setState((s) => ({ q: '', line: 'all', crop: 'all', fx: s.fx + 1 })),
+        clearAll: () => this.setState((s) => ({ q: '', line: 'all', crops: [], grp: null, fx: s.fx + 1 })),
+        pickAll: () => this.setState({ crops: [], grp: null }),
         closeModal: () => this.setState({ open: null }),
         onModalKey: (ev) => { if (ev.key === 'Escape') this.setState({ open: null }); }
       };
     }
+    const cat = globalThis.HM_CATALOG || { crops: [], groups: [], products: {} };
+    const selC = this.state.crops || [];
+    const crop = selC.length ? 'some' : 'all';
+    const cropOk = (p) => !selC.length || !!(cat.products[p.key] && cat.products[p.key].crops.some((c) => selC.indexOf(c) >= 0));
+    const togC = (id) => this.setState((s) => { const a = (s.crops || []).slice(); const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else a.push(id); return { crops: a }; });
     const fmt = (v) => (L === 'id' ? String(v).replace(/(\d)\.(\d)/g, '$1,$2') : v);
     const lineLabel = { premium: t.lines.premium, advanced: t.lines.advanced, specialty: t.lines.specialty };
     const view = (p) => {
@@ -189,25 +196,42 @@ class StoryProducts extends React.Component {
       return {
         key: p.key, bg: p.line === 'specialty' ? '/img/moss-warm-sm.webp' : '/img/moss-blue-real-sm.webp', name: p.name, img: p.img, h: p.h, bigH: p.bigH, pack: p.pack, alt: p.name + ' ' + p.pack,
         lineLabel: lineLabel[p.line], viewLabel: t.f.view + ' ' + p.name,
-        tag: x.tag, desc: x.desc, ben: x.ben, crops: x.crops, use: x.use,
+        tag: x.tag, desc: x.desc, ben: (cat.products[p.key] ? cat.products[p.key][L].ben : x.ben), crops: x.crops, use: x.use,
         withText: t.f.withPre + w.join(', '),
         comp: (p.comp || []).map((r) => ({ k: t.compK[r[0]] || r[0], v: fmt(r[1]) })),
         hasComp: !!p.comp, noComp: !p.comp,
         wa: wa + encodeURIComponent(t.waProduct + p.name + '.')
       };
     };
-    const byLine = (ln) => this.data().filter((p) => p.line === ln).map((p) => {
+    const byLine = (ln) => this.data().filter((p) => p.line === ln && cropOk(p)).map((p) => {
       const v = view(p);
-      v.open = (ev) => { this._opener = ev && ev.currentTarget; this.setState({ open: p.key }); };
+      v.open = () => { try { localStorage.setItem('hm_product', p.key); window.__hmProduct = p.key; } catch (e) {} };
       return v;
     });
     const premiumItems = byLine('premium'), advancedItems = byLine('advanced');
+    const total = this.data().filter((p) => p.line === 'premium' || p.line === 'advanced').length;
+    const shown = premiumItems.length + advancedItems.length;
+    const lab = (c) => (L === 'id' ? c.idn : c.en);
+    const selNames = cat.crops.filter((c) => selC.indexOf(c.id) >= 0).map(lab);
+    const grp = this.state.grp || null;
+    const cropGroups = cat.groups.map((g) => {
+      const items = cat.crops.filter((c) => c.g === g.id).map((c) => ({ label: lab(c), img: c.img || '', on: selC.indexOf(c.id) >= 0 ? 'true' : 'false', pick: () => togC(c.id) }));
+      const n = cat.crops.filter((c) => c.g === g.id && selC.indexOf(c.id) >= 0).length;
+      return { id: g.id, label: lab(g), items, sub: n ? n + ' ' + t.f.selectedN : items.length + ' ' + (items.length === 1 ? t.f.cropN : t.f.cropsN),
+        open: grp === g.id ? 'true' : 'false', cls: 'gc' + (n ? ' on' : '') + (grp === g.id ? ' open' : ''),
+        toggle: () => this.setState((s) => ({ grp: s.grp === g.id ? null : g.id })) };
+    });
+    const openG = cropGroups.find((g) => g.id === grp);
+    const shownText = t.f.showing + ' ' + shown + ' ' + t.f.of + ' ' + total + ' ' + t.f.results + (selNames.length ? ' ' + t.f.for + ' ' + selNames.join(', ').toLowerCase() : '');
     const openP = this.state.open ? this.data().find((p) => p.key === this.state.open) : null;
     const m = openP ? view(openP) : { ben: [], comp: [], hasComp: false, noComp: true };
     const pr = this.state.prefs;
     return Object.assign({}, this._h, {
       setRoot: this.setRoot, hdrCls: this.state.navFloat ? 'hdr float' : 'hdr', navCls: this.state.navFloat ? 'nav float lg' : 'nav', setCloseBtn: this.setCloseBtn,
       t, premiumItems, advancedItems, premiumCount: premiumItems.length, advancedCount: advancedItems.length,
+      premiumAny: premiumItems.length > 0, advancedAny: advancedItems.length > 0, noneAtAll: shown === 0,
+      cropGroups, shownText, hasCrop: crop !== 'all', allOn: crop === 'all' ? 'true' : 'false', allCls: crop === 'all' ? 'gc on' : 'gc',
+      hasOpenGroup: !!openG, openItems: openG ? openG.items : [],
       modal: !!openP, m,
       isEn: L === 'en', isId: L === 'id', thumbX: L === 'en' ? 0 : 40,
       segEn: L === 'en' ? 'seg on' : 'seg', segId: L === 'id' ? 'seg on' : 'seg',
@@ -259,6 +283,26 @@ class StoryProducts extends React.Component {
 
 <section id="range" aria-labelledby="prem-title" style={{padding: "100px 24px 110px", scrollMarginTop: "80px", background: "#fff"}}>
 <div className="wrap" style={{display: "flex", flexDirection: "column", gap: "48px"}}>
+<div role="search" aria-labelledby="flt-title" style={{display: "flex", flexDirection: "column", gap: "18px", padding: "28px", borderRadius: "28px", background: "#F4F7FA"}}>
+<div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px"}}>
+<h2 id="flt-title" style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>{v.t.f.filterH}</h2>
+<div style={{display: "flex", alignItems: "center", gap: "14px"}}>
+<p aria-live="polite" className="tnum" style={{margin: "0", fontSize: "14.5px", color: "#342C2A"}}>{v.shownText}</p>
+{(v.hasCrop) ? (<><button type="button" className="link" onClick={v.clearAll} style={{background: "none", border: "0", cursor: "pointer", fontFamily: "inherit", minHeight: "44px"}}>{v.t.f.clear}</button></>) : null}
+</div>
+</div>
+<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 170px), 1fr))", gap: "12px"}}>
+<button type="button" className={v.allCls} aria-pressed={v.allOn} onClick={v.pickAll}><span className="gc-t">{v.t.crops.all}</span><span className="gc-s">{v.t.f.allSub}</span></button>
+{(v.cropGroups || []).map((g, g_i1) => (<React.Fragment key={g_i1}><button type="button" className={g.cls} aria-expanded={g.open} aria-controls="crop-chips" onClick={g.toggle}><span className="gc-t">{g.label}</span><span className="gc-s">{g.sub}</span><svg className="gc-c" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button></React.Fragment>))}
+</div>
+{(v.hasOpenGroup) ? (<>
+<p style={{margin: "4px 0 0", fontSize: "13.5px", color: "#57504D"}}>{v.t.f.multiHint}</p>
+<div id="crop-chips" className="pop" style={{display: "flex", flexWrap: "wrap", gap: "8px"}}>
+{(v.openItems || []).map((c, c_i2) => (<React.Fragment key={c_i2}><button type="button" className="cf" aria-pressed={c.on} onClick={c.pick} style={{display: "inline-flex", alignItems: "center", gap: "8px", height: "44px", padding: "0 16px 0 5px"}}><img src={c.img} alt="" style={{width: "34px", height: "34px", borderRadius: "50%", objectFit: "cover", display: "block"}} /><span>{c.label}</span></button></React.Fragment>))}
+</div>
+</>) : null}
+</div>
+{(v.premiumAny) ? (<>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 460px), 1fr))", gap: "20px 80px", alignItems: "end", paddingTop: "28px", borderTop: "2px solid #06254F"}}>
 <div style={{display: "flex", flexDirection: "column", gap: "14px"}}>
 <span className="tnum" style={{fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", color: "#0070AC"}}>01 · <span>{v.premiumCount}</span> FORMULATIONS</span>
@@ -267,28 +311,33 @@ class StoryProducts extends React.Component {
 <p style={{margin: "0", fontSize: "16.5px", lineHeight: "1.7", color: "#342C2A"}}>Humic and fulvic compounds, amino acids and monosilicic acid, enriched with macro and micronutrients for flowering, fruiting and plantation crops.</p>
 </div>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap: "48px 24px"}}>
-{(v.premiumItems || []).map((p, p_i1) => (<React.Fragment key={p_i1}>
+{(v.premiumItems || []).map((p, p_i3) => (<React.Fragment key={p_i3}>
 <article style={{display: "flex", flexDirection: "column"}}>
-<button type="button" className="plate" tabIndex="-1" aria-hidden="true" onClick={p.open}>
+<a className="plate" href={'/products/' + p.key} tabIndex="-1" aria-hidden="true" onClick={p.open}>
 <img className="pbg" src={p.bg} alt="" />
 <span className="cs"></span>
 <img className="fade" onLoad={v.onImg} src={p.img} alt="" loading="lazy" style={{height: `${p.h}px`}} />
-</button>
+</a>
 <div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px", marginTop: "20px"}}>
 <div style={{minWidth: "0"}}>
 <p className="tnum" style={{margin: "0", fontSize: "13px", fontWeight: "500", color: "#0070AC"}}>{p.pack}</p>
-<h3 className="h3" style={{marginTop: "6px", fontSize: "21px", letterSpacing: ".03em"}}>{p.name}</h3>
+<h3 className="h3" style={{marginTop: "6px", fontSize: "21px", letterSpacing: ".03em"}}><a href={'/products/' + p.key} onClick={p.open} style={{color: "inherit", textDecoration: "none"}}>{p.name}</a></h3>
 <p className="p" style={{marginTop: "4px", fontSize: "15px"}}>{p.tag}</p>
 </div>
-<button type="button" className="plus" onClick={p.open} aria-label={p.viewLabel}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<a className="plus" href={'/products/' + p.key} onClick={p.open} aria-label={p.viewLabel}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
 </div>
 <p style={{margin: "10px 0 0", fontSize: "13.5px", lineHeight: "1.55", color: "#57504D"}}>{p.withText}</p>
 </article>
 </React.Fragment>))}
 </div>
+</>) : null}
+{(v.noneAtAll) ? (<>
+<div style={{padding: "48px 0", textAlign: "center", display: "flex", flexDirection: "column", gap: "10px", alignItems: "center"}}><h3 className="h3">{v.t.f.emptyH}</h3><p className="p">{v.t.f.emptyB}</p></div>
+</>) : null}
 </div>
 </section>
 
+{(v.advancedAny) ? (<>
 <section aria-labelledby="adv-title" style={{padding: "0 24px 120px", background: "#fff"}}>
 <div className="wrap" style={{display: "flex", flexDirection: "column", gap: "48px"}}>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 460px), 1fr))", gap: "20px 80px", alignItems: "end", paddingTop: "28px", borderTop: "2px solid #06254F"}}>
@@ -299,20 +348,20 @@ class StoryProducts extends React.Component {
 <p style={{margin: "0", fontSize: "16.5px", lineHeight: "1.7", color: "#342C2A"}}>Humic formulations with specific functional nutrients such as calcium, silicon and boron, for strong results at a competitive price.</p>
 </div>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap: "48px 24px"}}>
-{(v.advancedItems || []).map((p, p_i2) => (<React.Fragment key={p_i2}>
+{(v.advancedItems || []).map((p, p_i4) => (<React.Fragment key={p_i4}>
 <article style={{display: "flex", flexDirection: "column"}}>
-<button type="button" className="plate" tabIndex="-1" aria-hidden="true" onClick={p.open}>
+<a className="plate" href={'/products/' + p.key} tabIndex="-1" aria-hidden="true" onClick={p.open}>
 <img className="pbg" src={p.bg} alt="" />
 <span className="cs"></span>
 <img className="fade" onLoad={v.onImg} src={p.img} alt="" loading="lazy" style={{height: `${p.h}px`}} />
-</button>
+</a>
 <div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px", marginTop: "20px"}}>
 <div style={{minWidth: "0"}}>
 <p className="tnum" style={{margin: "0", fontSize: "13px", fontWeight: "500", color: "#0070AC"}}>{p.pack}</p>
-<h3 className="h3" style={{marginTop: "6px", fontSize: "21px", letterSpacing: ".03em"}}>{p.name}</h3>
+<h3 className="h3" style={{marginTop: "6px", fontSize: "21px", letterSpacing: ".03em"}}><a href={'/products/' + p.key} onClick={p.open} style={{color: "inherit", textDecoration: "none"}}>{p.name}</a></h3>
 <p className="p" style={{marginTop: "4px", fontSize: "15px"}}>{p.tag}</p>
 </div>
-<button type="button" className="plus" onClick={p.open} aria-label={p.viewLabel}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<a className="plus" href={'/products/' + p.key} onClick={p.open} aria-label={p.viewLabel}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
 </div>
 <p style={{margin: "10px 0 0", fontSize: "13.5px", lineHeight: "1.55", color: "#57504D"}}>{p.withText}</p>
 </article>
@@ -320,6 +369,7 @@ class StoryProducts extends React.Component {
 </div>
 </div>
 </section>
+</>) : null}
 
 <section id="request" aria-labelledby="req-title" style={{padding: "120px 16px 16px", scrollMarginTop: "90px"}}>
 <div className="wrap" style={{position: "relative", borderRadius: "32px", overflow: "hidden", background: "#30318C", color: "#fff"}}>
@@ -373,13 +423,13 @@ class StoryProducts extends React.Component {
 <div style={{padding: "16px 12px 12px"}}>
 <div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px"}}>
 <p style={{margin: "0", fontSize: "13.5px", fontWeight: "500", color: "#0070AC"}}>{v.m.lineLabel} · <span className="tnum">{v.m.pack}</span></p>
-<button type="button" ref={v.setCloseBtn} className="plus" aria-label={v.t.f.close} onClick={v.closeModal} style={{width: "44px", height: "44px"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<button type="button" ref={v.setCloseBtn} className="plus" aria-label={v.t.f.close} onClick={v.closeModal} style={{width: "44px", height: "44px"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
 </div>
 <h2 id="pm-title" style={{margin: "2px 0 0", fontSize: "clamp(30px, 3vw, 40px)", fontWeight: "700", letterSpacing: ".01em", color: "#06254F", lineHeight: "1.1"}}>{v.m.name}</h2>
 <p style={{margin: "6px 0 0", fontSize: "16px", fontWeight: "500", color: "#342C2A"}}>{v.m.tag}</p>
 <p className="p" style={{marginTop: "16px"}}>{v.m.desc}</p>
 <ul style={{listStyle: "none", padding: "0", margin: "20px 0 0", display: "grid", gap: "10px"}}>
-{(v.m.ben || []).map((b, b_i3) => (<React.Fragment key={b_i3}><li style={{display: "flex", gap: "12px", alignItems: "flex-start", fontSize: "15px", lineHeight: "1.5", color: "#342C2A"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0070AC" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "1px"}}><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{b}</li></React.Fragment>))}
+{(v.m.ben || []).map((b, b_i5) => (<React.Fragment key={b_i5}><li style={{display: "flex", gap: "12px", alignItems: "flex-start", fontSize: "15px", lineHeight: "1.5", color: "#342C2A"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0070AC" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "1px"}}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{b}</li></React.Fragment>))}
 </ul>
 <h3 style={{margin: "24px 0 0", fontSize: "14px", fontWeight: "600", color: "#06254F"}}>{v.t.f.crops}</h3>
 <p className="p" style={{marginTop: "6px", fontSize: "14.5px"}}>{v.m.crops}</p>
@@ -388,14 +438,14 @@ class StoryProducts extends React.Component {
 {(v.m.hasComp) ? (<>
 <h3 style={{margin: "18px 0 0", fontSize: "14px", fontWeight: "600", color: "#06254F"}}>{v.t.f.comp}</h3>
 <table className="tnum" style={{width: "100%", marginTop: "6px", borderCollapse: "collapse", fontSize: "14px"}}>
-<tbody>{(v.m.comp || []).map((r, r_i4) => (<React.Fragment key={r_i4}><tr><th scope="row" style={{textAlign: "left", padding: "9px 0", fontWeight: "400", color: "#342C2A", borderBottom: "1px solid rgba(6,37,79,.08)"}}>{r.k}</th><td style={{textAlign: "right", padding: "9px 0", fontWeight: "600", color: "#06254F", borderBottom: "1px solid rgba(6,37,79,.08)"}}>{r.v}</td></tr></React.Fragment>))}</tbody>
+<tbody>{(v.m.comp || []).map((r, r_i6) => (<React.Fragment key={r_i6}><tr><th scope="row" style={{textAlign: "left", padding: "9px 0", fontWeight: "400", color: "#342C2A", borderBottom: "1px solid rgba(6,37,79,.08)"}}>{r.k}</th><td style={{textAlign: "right", padding: "9px 0", fontWeight: "600", color: "#06254F", borderBottom: "1px solid rgba(6,37,79,.08)"}}>{r.v}</td></tr></React.Fragment>))}</tbody>
 </table>
 </>) : null}
 {(v.m.noComp) ? (<>
 <p style={{margin: "18px 0 0", fontSize: "14px", lineHeight: "1.55", color: "#57504D"}}>{v.t.f.compNote}</p>
 </>) : null}
 <div style={{marginTop: "26px", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center"}}>
-<a className="btn btn-p" href={v.m.wa} target="_blank" rel="noopener">{v.t.f.sheetLong}<svg className="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a className="btn btn-p" href={v.m.wa} target="_blank" rel="noopener">{v.t.f.sheetLong}<svg className="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
 <button type="button" className="link" onClick={v.closeModal} style={{background: "none", border: "0", cursor: "pointer", fontFamily: "inherit"}}>{v.t.f.back}</button>
 </div>
 </div>

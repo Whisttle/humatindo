@@ -23,7 +23,7 @@ class StoryHome extends React.Component {
     };
     if (typeof document !== 'undefined' && !this._visBound) { this._visBound = true; this._onVis = () => { if (!document.hidden) this._playAll(); }; document.addEventListener('visibilitychange', this._onVis); }
     this.setVid = (el) => { if (el) { if (!el._pb) { el._pb = 1; el.addEventListener('playing', () => el.classList.add('playing')); } if (!el.paused && el.readyState > 2) el.classList.add('playing'); this._vids.add(el); el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', ''); el.preload = 'auto'; this._tryPlay(el); el.addEventListener('canplay', () => this._tryPlay(el), { once: true }); } };
-    this.goSlide = (i) => { this.setState({ slide: ((i % 5) + 5) % 5 }); this.startSlides(); };
+    this.goSlide = (i) => { this.setState({ slide: ((i % 4) + 4) % 4 }); this.startSlides(); };
     this.setHero = (el) => {
       if (el === this.hero) return;
       if (this._unbindHero) { this._unbindHero(); this._unbindHero = null; }
@@ -69,7 +69,7 @@ class StoryHome extends React.Component {
 
   startSlides() {
     clearInterval(this._slT);
-    this._slT = setInterval(() => { if (this._alive && !this.state.paused) this.setState((s) => ({ slide: (s.slide + 1) % 5 })); }, 5000);
+    this._slT = setInterval(() => { if (this._alive && !this.state.paused) this.setState((s) => ({ slide: (s.slide + 1) % 4 })); }, 5000);
   }
 
   landDots() {
@@ -409,6 +409,7 @@ class StoryHome extends React.Component {
     ST.refresh();
   }
 
+
   renderVals() {
     const purposeId = 'Tanah yang sehat adalah awal dari setiap panen. Kami hadir untuk *memulihkannya, membantu Asia menuju *pertanian *regeneratif dengan biostimulan yang berkualitas tinggi, konsisten, dan dibuat dari *sumber *daya *Indonesia *sendiri.';
     const purposeEn = 'Healthy soil is where every harvest begins. We exist to *restore *it, helping Asia move toward *regenerative *agriculture with biostimulants that are high-quality, consistent and made from *Indonesia\'s *own *resources.';
@@ -419,16 +420,16 @@ class StoryHome extends React.Component {
     const cur = this.state.slide;
     const slides = [
       { name: 'Seedling and roots at sunrise', src: '/img/grass-roots.webp', video: '' },
+      { name: 'Product range on travertine plinths', src: '/img/hero-products-pedestal.webp', video: '', pos: '50% 50%' },
       { name: 'Coal mining video', src: '/img/mining-poster.jpg', video: MINING_VIDEO },
-      { name: 'Moss field', src: '/img/moss-blue-real.webp', video: '' },
-      { name: 'Farm land video', src: '/img/farmland-poster.jpg', video: FARMLAND_VIDEO },
-      { name: 'Lignite coal', src: '/img/lignite-coal.webp', video: '' }
+      { name: 'Farm land video', src: '/img/farmland-poster.jpg', video: FARMLAND_VIDEO }
     ].map((s, i) => ({
-      vid: !!s.video, img: !s.video, src: s.video || s.src, poster: s.src,
+      vid: !!s.video, img: !s.video, pos: s.pos || '50% 50%', src: s.video || s.src, poster: s.src,
       cls: i === cur ? 'hs on' : 'hs', dot: i === cur ? 'd on' : 'd', on: i === cur ? 'true' : 'false',
       label: 'Show background ' + (i + 1) + ' of 4: ' + s.name, go: () => this.goSlide(i)
     }));
     return {
+      heroCls: 'hero',
       slides, setVid: this.setVid, togglePause: this.togglePause, setHero: this.setHero,
       pauseLabel: this.state.paused ? 'Play background slideshow' : 'Pause background slideshow',
       pauseIcon: this.state.paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
@@ -447,28 +448,28 @@ class StoryHome extends React.Component {
 <Nav active={"home"} cta={"#contact"} preview={false} />
 
 <main>
-<section ref={v.setHero} aria-labelledby="hero-title" aria-roledescription="carousel" style={{touchAction: "pan-y", cursor: "grab", position: "relative", minHeight: "880px", display: "flex", flexDirection: "column", justifyContent: "flex-end", background: "#2b3a1c", overflow: "hidden"}}>
+<section ref={v.setHero} className={v.heroCls} aria-labelledby="hero-title" aria-roledescription="carousel" style={{touchAction: "pan-y", cursor: "grab", position: "relative", minHeight: "880px", display: "flex", flexDirection: "column", justifyContent: "flex-end", background: "#2b3a1c", overflow: "hidden"}}>
 <div aria-hidden="true" style={{position: "absolute", inset: "0"}}>
 {(v.slides || []).map((s, s_i1) => (<React.Fragment key={s_i1}>
 <div className={s.cls}>
 {(s.vid) ? (<><img src={s.poster} alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}} /><video className="hvid" ref={v.setVid} src={s.src} poster={s.poster} muted autoPlay loop playsInline style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}}></video></>) : null}
-{(s.img) ? (<><img src={s.src} alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}} /></>) : null}
+{(s.img) ? (<><img src={s.src} alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: s.pos}} /></>) : null}
 </div>
 </React.Fragment>))}
 </div>
 <div style={{position: "absolute", zIndex: "3", top: "104px", right: "max(24px, calc((100% - 1360px) / 2 + 24px))", display: "flex", alignItems: "center", gap: "2px", padding: "0 4px", borderRadius: "999px", background: "rgba(4,22,44,.35)", WebkitBackdropFilter: "blur(12px)", backdropFilter: "blur(12px)"}}>
 {(v.slides || []).map((s, s_i2) => (<React.Fragment key={s_i2}><button type="button" className="hdot" aria-label={s.label} aria-pressed={s.on} onClick={s.go}><span className={s.dot}></span></button></React.Fragment>))}
-<button type="button" className="hdot" aria-label={v.pauseLabel} onClick={v.togglePause}><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={v.pauseIcon}></path></svg></button>
+<button type="button" className="hdot" aria-label={v.pauseLabel} onClick={v.togglePause}><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={v.pauseIcon} /></svg></button>
 </div>
-<div style={{position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(4,22,44,.35) 0%, rgba(4,22,44,.22) 35%, rgba(4,22,44,.86) 100%), linear-gradient(90deg, rgba(4,22,44,.55) 0%, rgba(4,22,44,0) 65%)"}}></div>
+<div className="hov" style={{position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(4,22,44,.35) 0%, rgba(4,22,44,.22) 35%, rgba(4,22,44,.86) 100%), linear-gradient(90deg, rgba(4,22,44,.55) 0%, rgba(4,22,44,0) 65%)"}}></div>
 <div className="wrap" style={{position: "relative", width: "100%", padding: "160px 24px 40px", display: "flex", flexDirection: "column", gap: "72px"}}>
 <div className="in" style={{display: "flex", flexDirection: "column", gap: "28px", maxWidth: "980px"}}>
 <p className="eb lt">Est. 2016 · Riau, Indonesia</p>
 <h1 id="hero-title" style={{margin: "0", fontSize: "clamp(48px, 7.4vw, 112px)", lineHeight: ".98", letterSpacing: "-.04em", fontWeight: "300", color: "#fff"}}>Restoring the soil <span style={{fontWeight: "600"}}>that feeds Asia.</span></h1>
-<p style={{margin: "0", maxWidth: "620px", fontSize: "clamp(17px, 1.5vw, 20px)", lineHeight: "1.6", color: "rgba(255,255,255,.88)"}}>Converting Sumatran lignite into humic biostimulants—empowering farmers to maximize productivity while preserving soil health.</p>
+<p className="hsub" style={{margin: "0", maxWidth: "620px", fontSize: "clamp(17px, 1.5vw, 20px)", lineHeight: "1.6", color: "rgba(255,255,255,.88)"}}>Converting Sumatran lignite into humic biostimulants—empowering farmers to maximize productivity while preserving soil health.</p>
 <div style={{display: "flex", flexWrap: "wrap", gap: "12px"}}>
-<a className="btn btn-w" href="#story">Discover our story</a>
-<a className="btn btn-o" href="https://www.youtube.com/watch?v=hVMLSypNfac" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>Watch our company film</a>
+<a className="btn btn-w" href="/about#origin">Discover our story</a>
+<a className="btn btn-o" href="https://www.youtube.com/watch?v=hVMLSypNfac" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>Watch our company film</a>
 </div>
 </div>
 <div className="iso-b" style={{position: "absolute", right: "24px", bottom: "33px", display: "flex", alignItems: "center", gap: "12px", padding: "8px 18px 8px 8px", borderRadius: "16px", background: "#fff"}}><img src="/img/iso-sgs.webp" alt="SGS ISO 9001 system certification" style={{width: "48px", height: "48px", objectFit: "contain"}} /><span style={{display: "flex", flexDirection: "column", gap: "2px"}}><span style={{fontSize: "14px", fontWeight: "600", color: "#06254F"}}>ISO 9001:2015 certified</span><span style={{fontSize: "12.5px", color: "#57504D"}}>Quality management · SGS</span></span></div>
@@ -500,179 +501,34 @@ class StoryHome extends React.Component {
 <p style={{margin: "0", fontSize: "17px", lineHeight: "1.7", color: "#57504D"}}>The company was founded in Riau in January 2016, with a biostimulant production capacity of up to 5,000,000 litres. Our products are used across Indonesia and exported to Malaysia, Thailand, Vietnam, the Philippines, Bangladesh, Sri Lanka and Japan.</p>
 <p style={{margin: "0", fontSize: "17px", lineHeight: "1.7", color: "#57504D"}}>We pioneered biostimulants made from a local raw material, Sumatran leonardite rock. It is a renewable production input and a complete, cost-effective solution to many of farming's challenges and the effects of climate change, on the way to regenerative agriculture.</p>
 </div>
-</div>
-</section>
-
-<section id="story" aria-labelledby="origin-title" style={{background: "#fff", padding: "110px 0 0", scrollMarginTop: "80px"}}>
-<div className="wrap" style={{padding: "0 24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 460px), 1fr))", gap: "56px 80px", alignItems: "end"}}>
-<div className="gs-up" style={{display: "flex", flexDirection: "column", gap: "24px"}}>
-<p className="eb">01 — Our origin</p>
-<h2 id="origin-title" style={{margin: "0", fontSize: "clamp(40px, 5vw, 76px)", lineHeight: "1.02", letterSpacing: "-.035em", fontWeight: "300", color: "#06254F"}}>It began with a rock <span style={{fontWeight: "600"}}>beneath Sumatra.</span></h2>
-</div>
-<div className="gs-up" style={{display: "flex", flexDirection: "column", gap: "18px", fontSize: "17px", lineHeight: "1.7", color: "#342C2A"}}>
-<p style={{margin: "0"}}>Humatindo was established in Riau in January 2016 on a simple conviction: Indonesia's own geology holds an answer to its soil challenges. Sumatran lignite and leonardite are rich in humic substances, the organic matter that keeps healthy soil alive.</p>
-<p style={{margin: "0"}}>Today we are the first private company in Indonesia to produce the most comprehensive range of humic compound variants in the country.</p>
-<a className="btn btn-p" href="/about" style={{alignSelf: "flex-start", marginTop: "10px"}}>More about us<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-</div>
-</div>
-<figure className="gs-up" style={{margin: "72px 0 0", position: "relative"}}>
-<div style={{position: "relative", height: "clamp(220px, 26vw, 380px)", overflow: "hidden", background: "#e9e4dc"}}>
-<img className="fade" onLoad={v.onImg} src="/img/lignite-raw.webp" alt="Raw lignite from Sumatra" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 80%"}} />
-</div>
-<figcaption className="wrap" style={{padding: "14px 24px 0", fontSize: "13px", color: "#57504D"}}>Raw lignite from Sumatra, the local source of our humic compounds.</figcaption>
-</figure>
-<div className="wrap" style={{padding: "64px 24px 130px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "32px"}}>
-<div className="stat gs-up"><span className="tnum" style={{fontSize: "40px", fontWeight: "300", letterSpacing: "-.02em", color: "#06254F"}}>2016</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Founded in Riau, with headquarters in Pekanbaru</span></div>
-<div className="stat gs-up"><span style={{fontSize: "40px", fontWeight: "300", letterSpacing: "-.02em", color: "#06254F"}}>ISO 9001:2015</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Quality management certified by SGS</span></div>
-<div className="stat gs-up"><span style={{fontSize: "40px", fontWeight: "300", letterSpacing: "-.02em", color: "#06254F"}}>Today</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>In use across Indonesia and exported to six Asian markets</span></div>
-</div>
-</section>
-
-<section id="science" aria-labelledby="science-title" style={{background: "#06254F", color: "#fff", padding: "130px 0", scrollMarginTop: "80px"}}>
-<div className="wrap" style={{padding: "0 24px", display: "flex", flexDirection: "column", gap: "72px"}}>
-<div className="gs-up" style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 460px), 1fr))", gap: "32px 80px", alignItems: "end"}}>
-<div style={{display: "flex", flexDirection: "column", gap: "24px"}}>
-<p className="eb lt">02 — Our science</p>
-<h2 id="science-title" style={{margin: "0", fontSize: "clamp(40px, 5vw, 76px)", lineHeight: "1.02", letterSpacing: "-.035em", fontWeight: "300", color: "#fff"}}>From ancient lignite <span style={{fontWeight: "600"}}>to living soil.</span></h2>
-</div>
-<p style={{margin: "0", fontSize: "17px", lineHeight: "1.7", color: "rgba(255,255,255,.8)"}}>Every formulation starts with the same foundation: humic and fulvic compounds, carefully extracted and combined with what each crop needs to thrive.</p>
-</div>
-<ol style={{listStyle: "none", margin: "0", padding: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "40px"}}>
-<li className="gs-up" style={{display: "flex", flexDirection: "column", gap: "14px", paddingTop: "24px", borderTop: "1px solid rgba(255,255,255,.25)"}}><span className="tnum" style={{fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", color: "#7FD3FF"}}>STEP 01</span><h3 style={{margin: "0", fontSize: "26px", fontWeight: "500", color: "#fff"}}>Source</h3><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "rgba(255,255,255,.78)"}}>Lignite and leonardite from Sumatra, chosen for a balanced 6:4 humic-to-fulvic ratio.</p></li>
-<li className="gs-up" style={{display: "flex", flexDirection: "column", gap: "14px", paddingTop: "24px", borderTop: "1px solid rgba(255,255,255,.25)"}}><span className="tnum" style={{fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", color: "#7FD3FF"}}>STEP 02</span><h3 style={{margin: "0", fontSize: "26px", fontWeight: "500", color: "#fff"}}>Extract</h3><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "rgba(255,255,255,.78)"}}>Humic compounds are extracted in stages into a concentrate that is fully soluble, with no sediment.</p></li>
-<li className="gs-up" style={{display: "flex", flexDirection: "column", gap: "14px", paddingTop: "24px", borderTop: "1px solid rgba(255,255,255,.25)"}}><span className="tnum" style={{fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", color: "#7FD3FF"}}>STEP 03</span><h3 style={{margin: "0", fontSize: "26px", fontWeight: "500", color: "#fff"}}>Formulate</h3><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "rgba(255,255,255,.78)"}}>Combined with amino compounds, seaweed extract, monosilicic acid and essential micronutrients into complete biostimulants.</p></li>
-</ol>
 <figure className="gs-up" style={{margin: "0", display: "flex", flexDirection: "column", gap: "14px"}}>
-<div style={{position: "relative", height: "clamp(320px, 42vw, 600px)", borderRadius: "24px", overflow: "hidden", background: "#0d3260"}}>
+<div style={{position: "relative", height: "clamp(320px, 42vw, 600px)", borderRadius: "24px", overflow: "hidden", background: "#cbd9e3"}}>
 <img className="fade" onLoad={v.onImg} src="/img/factory.webp" alt="Humatindo head office and factory grounds in Pekanbaru" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%"}} />
 </div>
-<figcaption style={{fontSize: "13px", color: "rgba(255,255,255,.7)"}}>Head office and production grounds, Pekanbaru, Riau.</figcaption>
+<figcaption style={{fontSize: "13px", color: "#57504D"}}>Head office and production grounds, Pekanbaru, Riau.</figcaption>
 </figure>
 </div>
 </section>
 
-<section aria-labelledby="glance-title" className="wrap" style={{padding: "120px 24px"}}>
-<div className="gs-up" style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "20px"}}>
-<h2 id="glance-title" style={{margin: "0", fontSize: "clamp(32px, 3.4vw, 48px)", lineHeight: "1.1", letterSpacing: "-.025em", fontWeight: "300", color: "#06254F"}}>Humatindo <span style={{fontWeight: "600"}}>at a glance</span></h2>
-<a href="/about" style={{fontSize: "15px", fontWeight: "600", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px"}}>More about the company<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-</div>
-<div style={{marginTop: "48px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "40px 32px"}}>
-<div className="stat gs-up"><span className="tnum" style={{fontSize: "clamp(44px, 4.4vw, 64px)", lineHeight: "1", fontWeight: "300", letterSpacing: "-.035em", color: "#06254F"}}>5,000,000 L</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Biostimulant production capacity each year</span></div>
-<div className="stat gs-up"><span className="tnum" style={{fontSize: "clamp(44px, 4.4vw, 64px)", lineHeight: "1", fontWeight: "300", letterSpacing: "-.035em", color: "#06254F"}}>9</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Biostimulant formulations across two product lines</span></div>
-<div className="stat gs-up"><span className="tnum" style={{fontSize: "clamp(44px, 4.4vw, 64px)", lineHeight: "1", fontWeight: "300", letterSpacing: "-.035em", color: "#06254F"}}>6</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Export markets across Asia</span></div>
-<div className="stat gs-up"><span className="tnum" style={{fontSize: "clamp(44px, 4.4vw, 64px)", lineHeight: "1", fontWeight: "300", letterSpacing: "-.035em", color: "#06254F"}}>4 years</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Shelf life of up to four years for our humic formulations</span></div>
-</div>
-</section>
-
-<section id="commitment" aria-labelledby="commit-title" style={{background: "#fff", padding: "130px 0", scrollMarginTop: "80px"}}>
-<div className="wrap" style={{padding: "0 24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))", gap: "56px 88px", alignItems: "start"}}>
-<figure className="gs-up" style={{margin: "0", display: "flex", flexDirection: "column", gap: "14px"}}>
-<div style={{position: "relative", height: "clamp(460px, 52vw, 760px)", borderRadius: "24px", overflow: "hidden", background: "#b9c8a4"}}>
-<img className="fade" onLoad={v.onImg} src="/img/farmer-tree.jpg" alt="A smiling farmer reaching up to tend the branches of a fruit tree" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 60%"}} />
-</div>
-<figcaption style={{fontSize: "13px", color: "#57504D"}}>Healthy soil starts with the people who work it.</figcaption>
-</figure>
-<div style={{display: "flex", flexDirection: "column", gap: "40px"}}>
-<div className="gs-up" style={{display: "flex", flexDirection: "column", gap: "24px"}}>
-<p className="eb">03 — Our commitment</p>
-<h2 id="commit-title" style={{margin: "0", fontSize: "clamp(38px, 4.4vw, 66px)", lineHeight: "1.04", letterSpacing: "-.035em", fontWeight: "300", color: "#06254F"}}>Growing alongside the people <span style={{fontWeight: "600"}}>who grow our food.</span></h2>
-<p style={{margin: "0", fontSize: "17px", lineHeight: "1.7", color: "#342C2A"}}>Regenerative agriculture is not a product line for us. It is the reason we exist, and it shapes four commitments we hold ourselves to.</p>
-</div>
-<ol style={{listStyle: "none", margin: "0", padding: "0"}}>
-<li className="row gs-up"><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>01</span><div style={{display: "flex", flexDirection: "column", gap: "6px"}}><h3 style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>Quality you can rely on</h3><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "#342C2A"}}>Premium biostimulants with guaranteed quality standards, at competitive prices.</p></div></li>
-<li className="row gs-up"><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>02</span><div style={{display: "flex", flexDirection: "column", gap: "6px"}}><h3 style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>Restore the soil</h3><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "#342C2A"}}>Restoring, repairing and improving soil quality while reducing reliance on synthetic fertilizers.</p></div></li>
-<li className="row gs-up"><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>03</span><div style={{display: "flex", flexDirection: "column", gap: "6px"}}><h3 style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>Share what we know</h3><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "#342C2A"}}>Educating and empowering growers in sustainable practices that are effective, efficient and environmentally friendly.</p></div></li>
-<li className="row gs-up" style={{borderBottom: "1px solid rgba(6,37,79,.12)"}}><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>04</span><div style={{display: "flex", flexDirection: "column", gap: "6px"}}><h3 style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>Safe and responsible</h3><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "#342C2A"}}>Products and services that comply with government regulation, for agriculture that is safe and responsible.</p></div></li>
-</ol>
-</div>
-</div>
-</section>
-
-<section id="reach" aria-labelledby="reach-title" className="wrap" style={{padding: "130px 24px", scrollMarginTop: "80px", display: "flex", flexDirection: "column", gap: "64px"}}>
-<div className="gs-up" style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 460px), 1fr))", gap: "32px 80px", alignItems: "end"}}>
-<div style={{display: "flex", flexDirection: "column", gap: "24px"}}>
-<p className="eb">04 — Our reach</p>
-<h2 id="reach-title" style={{margin: "0", fontSize: "clamp(40px, 5vw, 76px)", lineHeight: "1.02", letterSpacing: "-.035em", fontWeight: "300", color: "#06254F"}}>From Riau <span style={{fontWeight: "600"}}>to the rest of Asia.</span></h2>
-</div>
-<p style={{margin: "0", fontSize: "17px", lineHeight: "1.7", color: "#342C2A"}}>Our products are used across Indonesia's main islands and travel to growers in six export markets, through partnerships with agribusiness and agrochemical companies.</p>
-</div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))", gap: "48px 80px"}}>
-<div className="gs-up" style={{display: "flex", flexDirection: "column", gap: "18px"}}>
-<h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#57504D"}}>Across Indonesia</h3>
-<p className="place" style={{margin: "0", color: "#06254F"}}>Sumatra · Java · Kalimantan · Sulawesi</p>
-</div>
-<div className="gs-up" style={{display: "flex", flexDirection: "column", gap: "18px"}}>
-<h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#57504D"}}>Export markets</h3>
-<p className="place" style={{margin: "0", color: "#0070AC"}}>Malaysia · Thailand · Vietnam · the Philippines · Bangladesh · Sri Lanka</p>
-</div>
-</div>
-<div className="gs-up" style={{display: "flex", flexDirection: "column", gap: "18px", paddingTop: "32px", borderTop: "1px solid rgba(6,37,79,.12)"}}>
-<h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#57504D"}}>Who we work with</h3>
-<ul style={{listStyle: "none", margin: "0", padding: "0", display: "flex", flexWrap: "wrap", gap: "10px"}}>
-<li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", borderRadius: "999px", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.2)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Government projects</li>
-<li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", borderRadius: "999px", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.2)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Business-to-business</li>
-<li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", borderRadius: "999px", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.2)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Retail and open market</li>
-<li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", borderRadius: "999px", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.2)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Plantations</li>
-<li style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", borderRadius: "999px", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.2)", fontSize: "15px", fontWeight: "500", color: "#06254F"}}>Export partners</li>
+<section aria-labelledby="apri-title" style={{padding: "120px 24px"}}>
+<div className="wrap gs-up" style={{position: "relative", borderRadius: "32px", overflow: "hidden", background: "#E6F1F8"}}>
+<div style={{position: "relative", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "24px", alignItems: "end", padding: "clamp(32px, 5vw, 72px) clamp(32px, 5vw, 72px) 0"}}>
+<div style={{display: "flex", flexDirection: "column", gap: "22px", paddingBottom: "clamp(32px, 5vw, 72px)"}}>
+<p className="eb">Available on Google Play</p>
+<h2 id="apri-title" style={{margin: "0", fontSize: "clamp(34px, 3.8vw, 54px)", lineHeight: "1.06", letterSpacing: "-.03em", fontWeight: "300", color: "#06254F"}}>APRI, <span style={{fontWeight: "600"}}>Humatindo Loyalty.</span></h2>
+<p style={{margin: "0", maxWidth: "460px", fontSize: "17px", lineHeight: "1.7", color: "#342C2A"}}>A loyalty app for our growers and partners, with APRI as your guide.</p>
+<ul style={{listStyle: "none", margin: "12px 0 8px", padding: "0", maxWidth: "500px"}}>
+<li style={{display: "flex", alignItems: "center", gap: "14px", padding: "20px 0", borderTop: "1px solid rgba(6,37,79,.14)", height: "44px"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0070AC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none"}}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span style={{fontSize: "17px", fontWeight: "600", color: "#06254F"}}>Integrated</span><span style={{marginLeft: "auto", textAlign: "right", fontSize: "15.5px", color: "#57504D"}}>All in one platform</span></li>
+<li style={{display: "flex", alignItems: "center", gap: "14px", padding: "20px 0", borderTop: "1px solid rgba(6,37,79,.14)", height: "44px"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0070AC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none"}}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span style={{fontSize: "17px", fontWeight: "600", color: "#06254F"}}>Efficient</span><span style={{marginLeft: "auto", textAlign: "right", fontSize: "15.5px", color: "#57504D"}}>Smart process, better result</span></li>
+<li style={{display: "flex", alignItems: "center", gap: "14px", padding: "20px 0", borderTop: "1px solid rgba(6,37,79,.14)", borderBottom: "1px solid rgba(6,37,79,.14)", height: "44px"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0070AC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none"}}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span style={{fontSize: "17px", fontWeight: "600", color: "#06254F"}}>Connected</span><span style={{marginLeft: "auto", textAlign: "right", fontSize: "15.5px", color: "#57504D"}}>Stronger relationships</span></li>
 </ul>
+<a href="https://play.google.com/store/apps/details?id=com.humatindo.loyalty" target="_blank" rel="noopener" aria-label="Get APRI, Humatindo Loyalty, on Google Play" style={{alignSelf: "flex-start", display: "inline-block", lineHeight: "0", borderRadius: "10px"}}><img src="/img/google-play-badge.webp" alt="Get it on Google Play" style={{height: "60px", width: "auto", display: "block"}} /></a>
 </div>
-</section>
-
-<section aria-labelledby="pf-title" style={{padding: "0 16px"}}>
-<div className="wrap gs-up" style={{position: "relative", borderRadius: "32px", overflow: "hidden", background: "#1f3a2a"}}>
-<img className="fade" onLoad={v.onImg} src="/img/moss-blue-real.webp" alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}} />
-<div style={{position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(4,22,44,.72), rgba(4,22,44,.45) 45%, rgba(4,22,44,.7))"}}></div>
-<div style={{position: "relative", padding: "clamp(32px, 5vw, 72px)", display: "flex", flexDirection: "column", gap: "48px"}}>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "24px 64px", alignItems: "end"}}>
-<div style={{display: "flex", flexDirection: "column", gap: "22px"}}>
-<p className="eb lt">Our portfolio</p>
-<h2 id="pf-title" style={{margin: "0", fontSize: "clamp(36px, 4.2vw, 62px)", lineHeight: "1.04", letterSpacing: "-.035em", fontWeight: "300", color: "#fff"}}>One humic foundation, <span style={{fontWeight: "600"}}>formulated for every stage of growth.</span></h2>
-</div>
-<div style={{display: "flex", flexDirection: "column", gap: "20px", alignItems: "flex-start"}}>
-<p style={{margin: "0", fontSize: "17px", lineHeight: "1.7", color: "rgba(255,255,255,.86)"}}>Two biostimulant lines, each built on humic compounds extracted from Sumatran lignite.</p>
-<a className="btn btn-w" href="/products">Explore our products</a>
+<div style={{display: "flex", justifyContent: "center", alignItems: "flex-end"}}>
+<img className="fade float" onLoad={v.onImg} src="/img/apri-hi.webp" alt="APRI, the Humatindo character, waving" style={{height: "440px", width: "auto", display: "block"}} />
 </div>
 </div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "18px"}}>
-<a className="lgl" href="/products" style={{borderRadius: "24px", padding: "14px 14px 22px", textDecoration: "none", color: "#342C2A", display: "flex", flexDirection: "column", gap: "16px"}}>
-<div className="tile" style={{height: "220px"}}><img className="bg" src="/img/moss-blue-real-sm.webp" alt="" /><img className="bt" src="/img/p-silikamino-hd.webp" alt="SILIKAMINO" style={{height: "196px", marginTop: "14px"}} /></div>
-<div style={{padding: "0 8px", display: "flex", flexDirection: "column", gap: "8px"}}><h3 style={{margin: "0", fontSize: "21px", fontWeight: "600", color: "#06254F"}}>Premium Biostimulant</h3><p style={{margin: "0", fontSize: "14.5px", lineHeight: "1.6"}}>Humic and fulvic compounds, amino acids and monosilicic acid, enriched with macro and micronutrients.</p><p style={{margin: "4px 0 0", fontSize: "12.5px", fontWeight: "600", letterSpacing: ".06em", color: "#0070AC"}}>MICROHUMIC · CALSILIK · KASIMULAN · SILIKAMINO</p></div>
-</a>
-<a className="lgl" href="/products" style={{borderRadius: "24px", padding: "14px 14px 22px", textDecoration: "none", color: "#342C2A", display: "flex", flexDirection: "column", gap: "16px"}}>
-<div className="tile" style={{height: "220px"}}><img className="bg" src="/img/moss-warm-sm.webp" alt="" /><img className="bt" src="/img/p-samhumat-liquid.webp" alt="SAMHUMAT" style={{height: "196px", marginTop: "14px"}} /></div>
-<div style={{padding: "0 8px", display: "flex", flexDirection: "column", gap: "8px"}}><h3 style={{margin: "0", fontSize: "21px", fontWeight: "600", color: "#06254F"}}>Advanced Biostimulant</h3><p style={{margin: "0", fontSize: "14.5px", lineHeight: "1.6"}}>Humic formulations with specific functional nutrients, for strong growth and yield at a competitive price.</p><p style={{margin: "4px 0 0", fontSize: "12.5px", fontWeight: "600", letterSpacing: ".06em", color: "#0070AC"}}>SAMHUMAT · SILIKAMAT · CALSHUMAT · BOROHUMIC · TERAHUMIC</p></div>
-</a>
-</div>
-</div>
-</div>
-</section>
-
-<section id="stories" aria-labelledby="stories-title" className="wrap" style={{padding: "130px 24px", scrollMarginTop: "80px", display: "flex", flexDirection: "column", gap: "48px"}}>
-<div className="gs-up" style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "20px"}}>
-<div style={{display: "flex", flexDirection: "column", gap: "22px"}}>
-<p className="eb">Stories</p>
-<h2 id="stories-title" style={{margin: "0", fontSize: "clamp(36px, 4.2vw, 62px)", lineHeight: "1.04", letterSpacing: "-.035em", fontWeight: "300", color: "#06254F"}}>Notes from the factory <span style={{fontWeight: "600"}}>and the field.</span></h2>
-</div>
-<a className="btn btn-on" href="#stories">All stories</a>
-</div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "32px 24px"}}>
-<a className="story gs-up" href="https://www.youtube.com/watch?v=hVMLSypNfac" target="_blank" rel="noopener">
-<div className="ph" style={{height: "300px"}}><img src="/img/factory.webp" alt="" loading="lazy" /><span style={{position: "absolute", left: "18px", bottom: "18px", width: "56px", height: "56px", borderRadius: "50%", background: "#fff", color: "#06254F", display: "flex", alignItems: "center", justifyContent: "center"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span></div>
-<span style={{fontSize: "12.5px", fontWeight: "600", letterSpacing: ".12em", textTransform: "uppercase", color: "#0070AC"}}>Film</span>
-<h3 style={{margin: "0", fontSize: "23px", lineHeight: "1.3", fontWeight: "500"}}>Inside Humatindo: our company profile</h3>
-</a>
-<a className="story gs-up" href="/about">
-<div className="ph" style={{height: "300px"}}><img src="/img/lignite.webp" alt="" loading="lazy" style={{objectPosition: "50% 85%"}} /></div>
-<span style={{fontSize: "12.5px", fontWeight: "600", letterSpacing: ".12em", textTransform: "uppercase", color: "#0070AC"}}>Science</span>
-<h3 style={{margin: "0", fontSize: "23px", lineHeight: "1.3", fontWeight: "500"}}>Why Sumatran lignite? The source behind our humic compounds</h3>
-</a>
-<a className="story gs-up" href="/about">
-<div className="ph" style={{height: "300px"}}><img src="/img/farmer.webp" alt="" loading="lazy" style={{objectPosition: "50% 25%"}} /></div>
-<span style={{fontSize: "12.5px", fontWeight: "600", letterSpacing: ".12em", textTransform: "uppercase", color: "#0070AC"}}>Regenerative agriculture</span>
-<h3 style={{margin: "0", fontSize: "23px", lineHeight: "1.3", fontWeight: "500"}}>Less synthetic input, healthier soil: what regenerative farming means for growers</h3>
-</a>
-</div>
-</section>
+</div></section>
 
 <section id="contact" aria-labelledby="cta-title" style={{padding: "0 16px 16px", scrollMarginTop: "80px"}}>
 <div className="wrap gs-up" style={{borderRadius: "32px", background: "#30318C", color: "#fff", padding: "clamp(36px, 5vw, 80px)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "48px 80px"}}>
@@ -700,7 +556,7 @@ class StoryHome extends React.Component {
 <img src="/img/logo-full.webp" alt="PT Artha Prima Humatindo — Leading in biostimulant and organic fertilizer" style={{width: "190px", height: "auto", display: "block"}} />
 <p style={{margin: "0", fontSize: "14px", lineHeight: "1.6", color: "#57504D", maxWidth: "260px"}}>Leading in biostimulant and organic fertilizer, from Riau since 2016.</p>
 </div>
-<nav aria-label="Company" style={{display: "flex", flexDirection: "column", gap: "4px"}}><h3 style={{margin: "0 0 8px", fontSize: "13px", fontWeight: "600", letterSpacing: ".1em", textTransform: "uppercase", color: "#06254F"}}>Company</h3><a className="flink" href="/about">About us</a><a className="flink" href="#story">Our story</a><a className="flink" href="#commitment">Vision and mission</a><a className="flink" href="#science">Quality and science</a></nav>
+<nav aria-label="Company" style={{display: "flex", flexDirection: "column", gap: "4px"}}><h3 style={{margin: "0 0 8px", fontSize: "13px", fontWeight: "600", letterSpacing: ".1em", textTransform: "uppercase", color: "#06254F"}}>Company</h3><a className="flink" href="/about">About us</a><a className="flink" href="/about#origin">Our story</a><a className="flink" href="/about#commitment">Vision and mission</a><a className="flink" href="/about#science">Quality and science</a></nav>
 <nav aria-label="Products" style={{display: "flex", flexDirection: "column", gap: "4px"}}><h3 style={{margin: "0 0 8px", fontSize: "13px", fontWeight: "600", letterSpacing: ".1em", textTransform: "uppercase", color: "#06254F"}}>Products</h3><a className="flink" href="/products">Premium biostimulant</a><a className="flink" href="/products">Advanced biostimulant</a></nav>
 <nav aria-label="Contact" style={{display: "flex", flexDirection: "column", gap: "4px"}}><h3 style={{margin: "0 0 8px", fontSize: "13px", fontWeight: "600", letterSpacing: ".1em", textTransform: "uppercase", color: "#06254F"}}>Contact</h3><a className="flink" href="mailto:sales@humatindo.com">sales@humatindo.com</a><a className="flink tnum" href="tel:+6287783863777">+62 877 8386 3777</a><a className="flink" href="https://wa.me/6287783863777" target="_blank" rel="noopener">WhatsApp</a></nav>
 <nav aria-label="Follow us" style={{display: "flex", flexDirection: "column", gap: "4px"}}><h3 style={{margin: "0 0 8px", fontSize: "13px", fontWeight: "600", letterSpacing: ".1em", textTransform: "uppercase", color: "#06254F"}}>Follow us</h3><a className="flink" href="https://www.instagram.com/bio_stimulant" target="_blank" rel="noopener">Instagram</a><a className="flink" href="https://www.youtube.com/@humatindo" target="_blank" rel="noopener">YouTube</a><a className="flink" href="https://www.facebook.com/share/1EuycTwTWW/" target="_blank" rel="noopener">Facebook</a><a className="flink" href="https://www.tiktok.com/@aph.humatindo" target="_blank" rel="noopener">TikTok</a></nav>

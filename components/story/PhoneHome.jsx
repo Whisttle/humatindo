@@ -26,7 +26,7 @@ class PhoneHome extends React.Component {
     if (typeof document !== 'undefined' && !this._visBound) { this._visBound = true; this._onVis = () => { if (!document.hidden) this._playAll(); }; document.addEventListener('visibilitychange', this._onVis); }
     this.setVid = (el) => { if (el) { if (!el._pb) { el._pb = 1; el.addEventListener('playing', () => el.classList.add('playing')); } if (!el.paused && el.readyState > 2) el.classList.add('playing'); this._vids.add(el); el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', ''); el.preload = 'auto'; this._tryPlay(el); el.addEventListener('canplay', () => this._tryPlay(el), { once: true }); } };
     this.togglePause = () => this.setState((s) => ({ paused: !s.paused }));
-    this.goSlide = (i) => { this.setState({ slide: ((i % 5) + 5) % 5 }); this.startSlides(); };
+    this.goSlide = (i) => { this.setState({ slide: ((i % 4) + 4) % 4 }); this.startSlides(); };
     this.setHero = (el) => {
       if (el === this.hero) return;
       if (this._unbindHero) { this._unbindHero(); this._unbindHero = null; }
@@ -64,7 +64,7 @@ class PhoneHome extends React.Component {
 
   startSlides() {
     clearInterval(this._slT);
-    this._slT = setInterval(() => { if (this._alive && !this.state.paused) this.setState((s) => ({ slide: (s.slide + 1) % 5 })); }, 5000);
+    this._slT = setInterval(() => { if (this._alive && !this.state.paused) this.setState((s) => ({ slide: (s.slide + 1) % 4 })); }, 5000);
   }
 
   componentDidMount() {
@@ -384,6 +384,7 @@ class PhoneHome extends React.Component {
     this._raf = requestAnimationFrame(frame);
   }
 
+
   renderVals() {
     const s = this.state;
     const chapters = [
@@ -419,7 +420,7 @@ class PhoneHome extends React.Component {
     ];
     const reachTabs = reachData.map((d, i) => ({ t: d.t, on: s.reach === i, cls: s.reach === i ? 'sg on' : 'sg', pick: () => this.setState({ reach: i }) }));
     const footData = [
-      { t: 'Company', links: [{ t: 'About us', h: '/about', tg: '_self' }, { t: 'Our story', h: '#m-story', tg: '_self' }, { t: 'Products', h: '/products', tg: '_self' }] },
+      { t: 'Company', links: [{ t: 'About us', h: '/about', tg: '_self' }, { t: 'Our story', h: '/about#origin', tg: '_self' }, { t: 'Products', h: '/products', tg: '_self' }] },
       { t: 'Contact', links: [{ t: 'sales@humatindo.com', h: 'mailto:sales@humatindo.com', tg: '_self' }, { t: '+62 877 8386 3777', h: 'tel:+6287783863777', tg: '_self' }, { t: 'WhatsApp', h: 'https://wa.me/6287783863777', tg: '_blank' }] },
       { t: 'Follow us', links: [{ t: 'Instagram', h: 'https://www.instagram.com/bio_stimulant', tg: '_blank' }, { t: 'YouTube', h: 'https://www.youtube.com/@humatindo', tg: '_blank' }, { t: 'Facebook', h: 'https://www.facebook.com/share/1EuycTwTWW/', tg: '_blank' }, { t: 'TikTok', h: 'https://www.tiktok.com/@aph.humatindo', tg: '_blank' }] }
     ];
@@ -428,16 +429,16 @@ class PhoneHome extends React.Component {
     const cur = this.state.slide;
     const slides = [
       { name: 'Seedling and roots at sunrise', src: '/img/grass-roots.webp', video: '' },
+      { name: 'Product range on travertine plinths', src: '/img/hero-products-pedestal.webp', video: '', pos: '74% 50%' },
       { name: 'Coal mining video', src: '/img/mining-poster.jpg', video: '/video/mining.mp4' },
-      { name: 'Moss field', src: '/img/moss-blue-real.webp', video: '' },
-      { name: 'Farm land video', src: '/img/farmland-poster.jpg', video: '/video/farmland.mp4' },
-      { name: 'Lignite coal', src: '/img/lignite-coal.webp', video: '' }
+      { name: 'Farm land video', src: '/img/farmland-poster.jpg', video: '/video/farmland.mp4' }
     ].map((s, i) => ({
-      vid: !!s.video, img: !s.video, src: s.video || s.src, poster: s.src,
+      vid: !!s.video, img: !s.video, pos: s.pos || '60% 50%', src: s.video || s.src, poster: s.src,
       cls: i === cur ? 'hs on' : 'hs', dot: i === cur ? 'd on' : 'd', on: i === cur ? 'true' : 'false',
       label: 'Show background ' + (i + 1) + ' of 4: ' + s.name, go: () => this.goSlide(i)
     }));
     return {
+      heroCls: 'hero',
       slides, setVid: this.setVid, togglePause: this.togglePause, setHero: this.setHero,
       pauseLabel: this.state.paused ? 'Play background slideshow' : 'Pause background slideshow',
       pauseIcon: this.state.paused ? 'M8 5.5v13l11-6.5z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
@@ -455,29 +456,29 @@ class PhoneHome extends React.Component {
 <Nav active={"home"} set={"Phone"} cta={"#m-contact"} preview={false} />
 
 <main>
-<section ref={v.setHero} aria-labelledby="m-hero-title" aria-roledescription="carousel" style={{touchAction: "pan-y", position: "relative", minHeight: "640px", display: "flex", flexDirection: "column", justifyContent: "flex-end", background: "#2b3a1c", overflow: "hidden"}}>
+<section ref={v.setHero} className={v.heroCls} aria-labelledby="m-hero-title" aria-roledescription="carousel" style={{touchAction: "pan-y", position: "relative", minHeight: "640px", display: "flex", flexDirection: "column", justifyContent: "flex-end", background: "#2b3a1c", overflow: "hidden"}}>
 <div aria-hidden="true" style={{position: "absolute", inset: "0"}}>
 {(v.slides || []).map((s, s_i1) => (<React.Fragment key={s_i1}>
 <div className={s.cls}>
 {(s.vid) ? (<><img src={s.poster} alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}} /><video className="hvid" ref={v.setVid} src={s.src} poster={s.poster} muted autoPlay loop playsInline style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}}></video></>) : null}
-{(s.img) ? (<><img src={s.src} alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "60% 50%"}} /></>) : null}
+{(s.img) ? (<><img src={s.src} alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: s.pos}} /></>) : null}
 </div>
 </React.Fragment>))}
 </div>
 <div className="hctl" style={{position: "absolute", zIndex: "3", top: "84px", right: "12px", display: "flex", alignItems: "center", gap: "0", padding: "0 2px", borderRadius: "999px", background: "rgba(4,22,44,.35)", WebkitBackdropFilter: "blur(12px)", backdropFilter: "blur(12px)"}}>
 {(v.slides || []).map((s, s_i2) => (<React.Fragment key={s_i2}><button type="button" className="hdot" aria-label={s.label} aria-pressed={s.on} onClick={s.go}><span className={s.dot}></span></button></React.Fragment>))}
-<button type="button" className="hdot" aria-label={v.pauseLabel} onClick={v.togglePause}><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={v.pauseIcon}></path></svg></button>
+<button type="button" className="hdot" aria-label={v.pauseLabel} onClick={v.togglePause}><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={v.pauseIcon} /></svg></button>
 </div>
-<div style={{position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(4,22,44,.45) 0%, rgba(4,22,44,.2) 30%, rgba(4,22,44,.9) 100%)"}}></div>
+<div className="hov" style={{position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(4,22,44,.45) 0%, rgba(4,22,44,.2) 30%, rgba(4,22,44,.9) 100%)"}}></div>
 <div className="in px" style={{position: "relative", paddingTop: "120px", paddingBottom: "24px", display: "flex", flexDirection: "column", gap: "20px"}}>
 <p className="eb lt">Est. 2016 · Riau, Indonesia</p>
 <h1 id="m-hero-title" className="hero-h" style={{margin: "0", fontSize: "46px", lineHeight: "1", letterSpacing: "-.04em", fontWeight: "300", color: "#fff"}}>Restoring the soil <span style={{fontWeight: "600"}}>that feeds Asia.</span></h1>
-<p style={{margin: "0", maxWidth: "560px", fontSize: "16px", lineHeight: "1.6", color: "rgba(255,255,255,.88)"}}>Converting Sumatran lignite into humic biostimulants—empowering farmers to maximize productivity while preserving soil health.</p>
+<p className="hsub" style={{margin: "0", maxWidth: "560px", fontSize: "16px", lineHeight: "1.6", color: "rgba(255,255,255,.88)"}}>Converting Sumatran lignite into humic biostimulants—empowering farmers to maximize productivity while preserving soil health.</p>
 <div style={{display: "flex", flexWrap: "wrap", gap: "10px"}}>
-<a className="btn btn-w" href="#m-story">Discover our story</a>
-<a className="btn btn-o" href="https://www.youtube.com/watch?v=hVMLSypNfac" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>Company film</a>
+<a className="btn btn-w" href="/about#origin">Discover our story</a>
+<a className="btn btn-o" href="https://www.youtube.com/watch?v=hVMLSypNfac" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>Company film</a>
 </div>
-<div className="iso-b" style={{alignSelf: "flex-start", display: "flex", alignItems: "center", gap: "12px", padding: "8px 18px 8px 8px", borderRadius: "16px", background: "#fff"}}><img src="/img/iso-sgs.webp" alt="SGS ISO 9001 system certification" style={{width: "40px", height: "40px", objectFit: "contain"}} /><span style={{display: "flex", flexDirection: "column", gap: "2px"}}><span style={{fontSize: "14px", fontWeight: "600", color: "#06254F"}}>ISO 9001:2015 certified</span><span style={{fontSize: "12.5px", color: "#57504D"}}>Quality management · SGS</span></span></div>
+<div style={{display: "flex", alignItems: "center", gap: "12px", alignSelf: "flex-start", padding: "8px 18px 8px 8px", borderRadius: "16px", background: "#fff"}}><img src="/img/iso-sgs.webp" alt="SGS ISO 9001 system certification" style={{width: "40px", height: "40px", objectFit: "contain"}} /><span style={{display: "flex", flexDirection: "column", gap: "2px"}}><span style={{fontSize: "14px", fontWeight: "600", color: "#06254F"}}>ISO 9001:2015 certified</span><span style={{fontSize: "12.5px", color: "#57504D"}}>Quality management · SGS</span></span></div>
 </div>
 
 </section>
@@ -490,7 +491,7 @@ class PhoneHome extends React.Component {
 </div>
 <figure style={{margin: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "10px"}}>
 <canvas ref={v.setGlobe} role="img" aria-label="Interactive globe: a signal spreads from Pekanbaru, Sumatra, with routes to Malaysia, Thailand, Vietnam, the Philippines, Sri Lanka and Bangladesh. Drag to rotate." style={{display: "block", width: "100%", maxWidth: "520px", aspectRatio: "1 / 1", touchAction: "pan-y", cursor: "grab"}}></canvas>
-<figcaption style={{display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "36px", padding: "0 14px", borderRadius: "999px", background: "#fff", fontSize: "13px", color: "#06254F", boxShadow: "0 10px 24px -18px rgba(6,37,79,.5)"}}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-3a2 2 0 0 1 3-2l1 1"></path></svg>Drag the globe to explore</figcaption>
+<figcaption style={{display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "36px", padding: "0 14px", borderRadius: "999px", background: "#fff", fontSize: "13px", color: "#06254F", boxShadow: "0 10px 24px -18px rgba(6,37,79,.5)"}}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-3a2 2 0 0 1 3-2l1 1" /></svg>Drag the globe to explore</figcaption>
 </figure>
 </div>
 </section>
@@ -502,106 +503,16 @@ class PhoneHome extends React.Component {
 <p style={{margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#57504D"}}>The company was founded in Riau in January 2016, with a biostimulant production capacity of up to 5,000,000 litres. Our products are used across Indonesia and exported to Malaysia, Thailand, Vietnam, the Philippines, Bangladesh, Sri Lanka and Japan.</p>
 <p style={{margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#57504D"}}>We pioneered biostimulants made from a local raw material, Sumatran leonardite rock. It is a renewable production input and a complete, cost-effective solution to many of farming's challenges and the effects of climate change, on the way to regenerative agriculture.</p>
 </div>
-</section>
-
-<section id="m-story" aria-labelledby="m-chap-title" style={{paddingTop: "56px", scrollMarginTop: "70px"}}>
-<div className="px" style={{display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "16px"}}>
-<div style={{display: "flex", flexDirection: "column", gap: "14px"}}><p className="eb">Our story in four chapters</p><h2 id="m-chap-title" className="h2">From a rock <b>to a region.</b></h2></div>
-<div style={{display: "flex", gap: "8px"}}><button type="button" className="rbtn" aria-label="Previous chapter" onClick={v.chapPrev}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button><button type="button" className="rbtn" aria-label="Next chapter" onClick={v.chapNext} style={{background: "#06254F", color: "#fff", boxShadow: "none"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
-</div>
-<div className="car" ref={v.setChap} onScroll={v.onChap} style={{marginTop: "24px"}}>
-{(v.chapters || []).map((c, c_i3) => (<React.Fragment key={c_i3}>
-<article className="pc" style={{minHeight: "420px"}}>
-<img src={c.img} alt={c.alt} loading="lazy" style={{objectPosition: c.pos}} />
-<div style={{display: "flex", flexDirection: "column", gap: "10px"}}>
-<span style={{fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", color: "#7FD3FF"}}>CHAPTER {c.n}</span>
-<h3 style={{margin: "0", fontSize: "26px", lineHeight: "1.12", fontWeight: "500", letterSpacing: "-.02em"}}>{c.t}</h3>
-<p style={{margin: "0", fontSize: "14.5px", lineHeight: "1.6", color: "rgba(255,255,255,.86)"}}>{c.b}</p>
-</div>
-</article>
-</React.Fragment>))}
-</div>
-<div className="px" style={{marginTop: "16px", display: "flex", alignItems: "center", justifyContent: "space-between"}}>
-<div className="dots">{(v.chapDots || []).map((d, d_i4) => (<React.Fragment key={d_i4}><span className={d}></span></React.Fragment>))}</div>
-<a href="/about" style={{display: "inline-flex", alignItems: "center", gap: "6px", minHeight: "44px", fontSize: "14.5px", fontWeight: "600", textDecoration: "none"}}>More about us<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-</div>
+<figure style={{margin: "24px 0 0", display: "flex", flexDirection: "column", gap: "10px"}}>
+<div style={{position: "relative", height: "260px", borderRadius: "22px", overflow: "hidden", background: "#cbd9e3"}}><img src="/img/factory.webp" alt="Humatindo head office and factory grounds in Pekanbaru" loading="lazy" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%"}} /></div>
+<figcaption style={{fontSize: "13px", color: "#57504D"}}>Head office and production grounds, Pekanbaru, Riau.</figcaption>
+</figure>
 </section>
 
 <section aria-labelledby="m-glance-title" className="px" style={{paddingTop: "64px"}}>
 <h2 id="m-glance-title" className="h2" style={{fontSize: "26px"}}>Humatindo <b>at a glance</b></h2>
 <div ref={v.setStats} className="stats" style={{marginTop: "20px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px"}}>
-{(v.stats || []).map((s, s_i5) => (<React.Fragment key={s_i5}><div className="stat"><span className="v tnum">{s.v}</span><span className="l">{s.l}</span></div></React.Fragment>))}
-</div>
-</section>
-
-<section id="m-science" aria-labelledby="m-sci-title" style={{marginTop: "64px", paddingTop: "56px", paddingBottom: "56px", background: "#06254F", color: "#fff", scrollMarginTop: "70px"}}>
-<div className="px" style={{display: "flex", flexDirection: "column", gap: "22px"}}>
-<p className="eb lt">02 — Our science</p>
-<h2 id="m-sci-title" className="h2" style={{color: "#fff"}}>From ancient lignite <b>to living soil.</b></h2>
-<div className="seg" role="tablist" aria-label="Production steps" style={{background: "rgba(255,255,255,.1)"}}>
-{(v.steps || []).map((s, s_i6) => (<React.Fragment key={s_i6}><button type="button" role="tab" className={s.cls} aria-selected={s.on} onClick={s.pick}>{s.t}</button></React.Fragment>))}
-</div>
-<div role="tabpanel" style={{display: "flex", flexDirection: "column", gap: "16px"}}>
-<div style={{position: "relative", height: "220px", borderRadius: "20px", overflow: "hidden", background: "#0d3260"}}><img src={v.step.img} alt={v.step.alt} style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: v.step.pos}} /></div>
-<span className="tnum" style={{fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", color: "#7FD3FF"}}>STEP {v.step.n} OF 3</span>
-<h3 style={{margin: "0", fontSize: "24px", fontWeight: "500"}}>{v.step.t}</h3>
-<p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "rgba(255,255,255,.82)"}}>{v.step.b}</p>
-</div>
-</div>
-</section>
-
-<section id="m-commitment" aria-labelledby="m-com-title" className="px" style={{paddingTop: "64px", scrollMarginTop: "70px"}}>
-<div className="t2" style={{display: "flex", flexDirection: "column", gap: "24px"}}>
-<div style={{display: "flex", flexDirection: "column", gap: "18px"}}>
-<p className="eb">03 — Our commitment</p>
-<h2 id="m-com-title" className="h2">Growing alongside the people <b>who grow our food.</b></h2>
-<div style={{position: "relative", height: "280px", borderRadius: "22px", overflow: "hidden", background: "#b9c8a4"}}><img src="/img/farmer-tree.jpg" alt="A smiling farmer reaching up to tend the branches of a fruit tree" loading="lazy" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 60%"}} /></div>
-</div>
-<div style={{borderBottom: "1px solid rgba(6,37,79,.12)"}}>
-{(v.missions || []).map((m, m_i7) => (<React.Fragment key={m_i7}>
-<div className="acc">
-<button type="button" className="acc-b" aria-expanded={m.open} onClick={m.toggle}><span className="n tnum">{m.n}</span>{m.t}<span className="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></button>
-{(m.open) ? (<><p className="acc-p in" style={{animationDuration: ".45s"}}>{m.b}</p></>) : null}
-</div>
-</React.Fragment>))}
-</div>
-</div>
-</section>
-
-<section id="m-reach" aria-labelledby="m-reach-title" className="px" style={{paddingTop: "64px", scrollMarginTop: "70px", display: "flex", flexDirection: "column", gap: "20px"}}>
-<p className="eb">04 — Our reach</p>
-<h2 id="m-reach-title" className="h2">From Riau <b>to the rest of Asia.</b></h2>
-<div className="seg" role="tablist" aria-label="Reach">
-{(v.reachTabs || []).map((r, r_i8) => (<React.Fragment key={r_i8}><button type="button" role="tab" className={r.cls} aria-selected={r.on} onClick={r.pick}>{r.t}</button></React.Fragment>))}
-</div>
-<div role="tabpanel" style={{display: "flex", flexDirection: "column", gap: "14px"}}>
-<p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#57504D"}}>{v.reach.note}</p>
-<ul style={{listStyle: "none", margin: "0", padding: "0", display: "flex", flexWrap: "wrap", gap: "8px"}}>
-{(v.reach.items || []).map((i, i_i9) => (<React.Fragment key={i_i9}><li className="in" style={{display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "999px", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(6,37,79,.14)", fontSize: "15px", fontWeight: "500", color: "#06254F", animationDuration: ".5s"}}>{i}</li></React.Fragment>))}
-</ul>
-</div>
-</section>
-
-<section aria-labelledby="m-pf-title" style={{paddingTop: "64px"}}>
-<div className="px" style={{display: "flex", flexDirection: "column", gap: "14px"}}><p className="eb">Our portfolio</p><h2 id="m-pf-title" className="h2">One humic foundation, <b>two biostimulant lines.</b></h2></div>
-<div className="car" style={{marginTop: "22px"}}>
-<a href="/products" style={{display: "flex", flexDirection: "column", gap: "14px", padding: "12px 12px 20px", borderRadius: "24px", background: "#fff", textDecoration: "none", color: "#342C2A", boxShadow: "0 18px 36px -28px rgba(6,37,79,.5)"}}>
-<div style={{position: "relative", height: "230px", borderRadius: "16px", overflow: "hidden", background: "#3d4a2a", display: "flex", alignItems: "flex-end", justifyContent: "center"}}><img src="/img/moss-blue-real-sm.webp" alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}} /><img src="/img/p-silikamino-hd.webp" alt="SILIKAMINO" style={{position: "relative", height: "200px", width: "auto", marginBottom: "14px", filter: "drop-shadow(0 16px 14px rgba(0,0,0,.45))"}} /></div>
-<div style={{padding: "0 6px", display: "flex", flexDirection: "column", gap: "6px"}}><h3 style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>Premium Biostimulant</h3><p style={{margin: "0", fontSize: "14px", lineHeight: "1.55"}}>Humic and fulvic compounds with amino acids and micronutrients. 4 formulations.</p><span style={{marginTop: "4px", fontSize: "14px", fontWeight: "600", color: "#30318C"}}>See the range →</span></div>
-</a>
-<a href="/products" style={{display: "flex", flexDirection: "column", gap: "14px", padding: "12px 12px 20px", borderRadius: "24px", background: "#fff", textDecoration: "none", color: "#342C2A", boxShadow: "0 18px 36px -28px rgba(6,37,79,.5)"}}>
-<div style={{position: "relative", height: "230px", borderRadius: "16px", overflow: "hidden", background: "#3d4a2a", display: "flex", alignItems: "flex-end", justifyContent: "center"}}><img src="/img/moss-warm-sm.webp" alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}} /><img src="/img/p-samhumat-liquid.webp" alt="SAMHUMAT" style={{position: "relative", height: "200px", width: "auto", marginBottom: "14px", filter: "drop-shadow(0 16px 14px rgba(0,0,0,.45))"}} /></div>
-<div style={{padding: "0 6px", display: "flex", flexDirection: "column", gap: "6px"}}><h3 style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>Advanced Biostimulant</h3><p style={{margin: "0", fontSize: "14px", lineHeight: "1.55"}}>Humic formulations with calcium, silicon or boron. 5 formulations.</p><span style={{marginTop: "4px", fontSize: "14px", fontWeight: "600", color: "#30318C"}}>See the range →</span></div>
-</a>
-</div>
-</section>
-
-<section aria-labelledby="m-st-title" style={{paddingTop: "64px"}}>
-<div className="px" style={{display: "flex", flexDirection: "column", gap: "14px"}}><p className="eb">Stories</p><h2 id="m-st-title" className="h2">Notes from the factory <b>and the field.</b></h2></div>
-<div className="car" style={{marginTop: "22px"}}>
-<a className="pc" href="https://www.youtube.com/watch?v=hVMLSypNfac" target="_blank" rel="noopener"><img src="/img/factory.webp" alt="" loading="lazy" /><div style={{display: "flex", flexDirection: "column", gap: "8px"}}><span style={{width: "48px", height: "48px", borderRadius: "50%", background: "#fff", color: "#06254F", display: "flex", alignItems: "center", justifyContent: "center"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span><span style={{fontSize: "12px", fontWeight: "600", letterSpacing: ".12em", color: "#7FD3FF"}}>FILM</span><h3 style={{margin: "0", fontSize: "20px", lineHeight: "1.3", fontWeight: "500"}}>Inside Humatindo: our company profile</h3></div></a>
-<a className="pc" href="/about"><img src="/img/lignite.webp" alt="" loading="lazy" style={{objectPosition: "50% 85%"}} /><div style={{display: "flex", flexDirection: "column", gap: "8px"}}><span style={{fontSize: "12px", fontWeight: "600", letterSpacing: ".12em", color: "#7FD3FF"}}>SCIENCE</span><h3 style={{margin: "0", fontSize: "20px", lineHeight: "1.3", fontWeight: "500"}}>Why Sumatran lignite? The source behind our humic compounds</h3></div></a>
-<a className="pc" href="/about"><img src="/img/farmer.webp" alt="" loading="lazy" style={{objectPosition: "50% 25%"}} /><div style={{display: "flex", flexDirection: "column", gap: "8px"}}><span style={{fontSize: "12px", fontWeight: "600", letterSpacing: ".12em", color: "#7FD3FF"}}>REGENERATIVE AGRICULTURE</span><h3 style={{margin: "0", fontSize: "20px", lineHeight: "1.3", fontWeight: "500"}}>Less synthetic input, healthier soil: what it means for growers</h3></div></a>
+{(v.stats || []).map((s, s_i3) => (<React.Fragment key={s_i3}><div className="stat"><span className="v tnum">{s.v}</span><span className="l">{s.l}</span></div></React.Fragment>))}
 </div>
 </section>
 
@@ -615,8 +526,8 @@ class PhoneHome extends React.Component {
 <a className="btn btn-o" href="mailto:sales@humatindo.com">sales@humatindo.com</a>
 </div>
 <div style={{display: "grid", gap: "14px", paddingTop: "8px"}}>
-<a href="https://www.google.com/maps/search/?api=1&query=Jl.%20Riau%20No.%2018%20Air%20Hitam%20Payung%20Sekaki%20Pekanbaru" target="_blank" rel="noopener" style={{display: "flex", gap: "12px", alignItems: "flex-start", paddingTop: "14px", borderTop: "1px solid rgba(255,255,255,.25)", color: "#fff", textDecoration: "none"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FE0FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg><span style={{fontSize: "14.5px", lineHeight: "1.55"}}><strong style={{display: "block", fontSize: "12px", letterSpacing: ".12em", color: "#9FE0FF"}}>HEAD OFFICE · OPEN IN MAPS</strong>Jl. Riau No. 18, Air Hitam, Payung Sekaki, Pekanbaru, Riau 28291</span></a>
-<a href="https://www.google.com/maps/search/?api=1&query=Pergudangan%20Tunas%20Bitung%20Cikupa%20Tangerang" target="_blank" rel="noopener" style={{display: "flex", gap: "12px", alignItems: "flex-start", paddingTop: "14px", borderTop: "1px solid rgba(255,255,255,.25)", color: "#fff", textDecoration: "none"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FE0FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg><span style={{fontSize: "14.5px", lineHeight: "1.55"}}><strong style={{display: "block", fontSize: "12px", letterSpacing: ".12em", color: "#9FE0FF"}}>BRANCH OFFICE · OPEN IN MAPS</strong>Pergudangan Tunas Bitung, Blok C2 No. 7, Cikupa, Tangerang, Banten 15710</span></a>
+<a href="https://www.google.com/maps/search/?api=1&query=Jl.%20Riau%20No.%2018%20Air%20Hitam%20Payung%20Sekaki%20Pekanbaru" target="_blank" rel="noopener" style={{display: "flex", gap: "12px", alignItems: "flex-start", paddingTop: "14px", borderTop: "1px solid rgba(255,255,255,.25)", color: "#fff", textDecoration: "none"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FE0FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg><span style={{fontSize: "14.5px", lineHeight: "1.55"}}><strong style={{display: "block", fontSize: "12px", letterSpacing: ".12em", color: "#9FE0FF"}}>HEAD OFFICE · OPEN IN MAPS</strong>Jl. Riau No. 18, Air Hitam, Payung Sekaki, Pekanbaru, Riau 28291</span></a>
+<a href="https://www.google.com/maps/search/?api=1&query=Pergudangan%20Tunas%20Bitung%20Cikupa%20Tangerang" target="_blank" rel="noopener" style={{display: "flex", gap: "12px", alignItems: "flex-start", paddingTop: "14px", borderTop: "1px solid rgba(255,255,255,.25)", color: "#fff", textDecoration: "none"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FE0FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg><span style={{fontSize: "14.5px", lineHeight: "1.55"}}><strong style={{display: "block", fontSize: "12px", letterSpacing: ".12em", color: "#9FE0FF"}}>BRANCH OFFICE · OPEN IN MAPS</strong>Pergudangan Tunas Bitung, Blok C2 No. 7, Cikupa, Tangerang, Banten 15710</span></a>
 </div>
 </div>
 </section>
@@ -625,9 +536,9 @@ class PhoneHome extends React.Component {
 <footer className="px" style={{paddingTop: "48px", paddingBottom: "24px"}}>
 <img src="/img/logo-full.webp" alt="PT Artha Prima Humatindo — Leading in biostimulant and organic fertilizer" style={{width: "170px", height: "auto", display: "block"}} />
 <div style={{marginTop: "24px", borderBottom: "1px solid rgba(6,37,79,.1)"}}>
-{(v.foot || []).map((f, f_i10) => (<React.Fragment key={f_i10}>
-<button type="button" className="flb" aria-expanded={f.open} onClick={f.toggle}>{f.t}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{transform: `rotate(${f.rot}deg)`, transition: "transform .3s"}}><path d="M6 9l6 6 6-6"></path></svg></button>
-{(f.open) ? (<><div className="in" style={{paddingBottom: "10px", animationDuration: ".4s"}}>{(f.links || []).map((l, l_i11) => (<React.Fragment key={l_i11}><a className="fl" href={l.h} target={l.tg} rel="noopener">{l.t}</a></React.Fragment>))}</div></>) : null}
+{(v.foot || []).map((f, f_i4) => (<React.Fragment key={f_i4}>
+<button type="button" className="flb" aria-expanded={f.open} onClick={f.toggle}>{f.t}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{transform: `rotate(${f.rot}deg)`, transition: "transform .3s"}}><path d="M6 9l6 6 6-6" /></svg></button>
+{(f.open) ? (<><div className="in" style={{paddingBottom: "10px", animationDuration: ".4s"}}>{(f.links || []).map((l, l_i5) => (<React.Fragment key={l_i5}><a className="fl" href={l.h} target={l.tg} rel="noopener">{l.t}</a></React.Fragment>))}</div></>) : null}
 </React.Fragment>))}
 </div>
 <div style={{marginTop: "20px", display: "flex", flexDirection: "column", gap: "10px", fontSize: "12.5px", color: "#57504D"}}>
@@ -636,7 +547,7 @@ class PhoneHome extends React.Component {
 </footer>
 
 <nav aria-label="Quick contact" className={v.barCls}>
-<a className="btn btn-on" href="https://wa.me/6287783863777" target="_blank" rel="noopener" style={{padding: "0 12px"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"></path></svg>WhatsApp</a>
+<a className="btn btn-on" href="https://wa.me/6287783863777" target="_blank" rel="noopener" style={{padding: "0 12px"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z" /></svg>WhatsApp</a>
 <a className="btn btn-p" href="#m-contact" style={{padding: "0 12px"}}>Contact us</a>
 </nav>
 </div></>);
