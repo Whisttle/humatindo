@@ -242,10 +242,10 @@ class StoryProducts extends React.Component {
 <Nav active={"products"} cta={"#request"} preview={false} />
 
 <main>
-<section aria-labelledby="pg-title" style={{position: "relative", minHeight: "780px", display: "flex", alignItems: "flex-end", background: "#2b3a1c", overflow: "hidden"}}>
+<section className="m-hero" aria-labelledby="pg-title" style={{position: "relative", minHeight: "780px", display: "flex", alignItems: "flex-end", background: "#2b3a1c", overflow: "hidden"}}>
 <img className="fade" onLoad={v.onImg} src="/img/moss-blue-real.webp" alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}} />
 <div style={{position: "absolute", inset: "0", background: "linear-gradient(90deg, rgba(4,22,44,.86) 0%, rgba(4,22,44,.6) 42%, rgba(4,22,44,.12) 75%), linear-gradient(180deg, rgba(4,22,44,.3) 0%, rgba(4,22,44,0) 30%, rgba(4,22,44,0) 75%, rgba(4,22,44,.45) 100%)"}}></div>
-<div className="wrap" style={{position: "relative", width: "100%", padding: "150px 24px 56px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 480px), 1fr))", gap: "24px", alignItems: "end"}}>
+<div className="wrap m-hero-in" style={{position: "relative", width: "100%", padding: "150px 24px 56px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 480px), 1fr))", gap: "24px", alignItems: "end"}}>
 <div className="in" style={{display: "flex", flexDirection: "column", gap: "26px", maxWidth: "620px", paddingBottom: "24px"}}>
 <p className="eb lt">Our portfolio</p>
 <h1 id="pg-title" style={{margin: "0", fontSize: "clamp(44px, 6vw, 92px)", lineHeight: "1", letterSpacing: "-.04em", fontWeight: "300", color: "#fff"}}>Formulations rooted <span style={{fontWeight: "600"}}>in Sumatran soil.</span></h1>
@@ -263,7 +263,7 @@ class StoryProducts extends React.Component {
 </div>
 </section>
 
-<section aria-labelledby="lines-title" className="wrap" style={{padding: "120px 24px 72px", display: "flex", flexDirection: "column", gap: "56px"}}>
+<section aria-labelledby="lines-title" className="wrap m-lines" style={{padding: "120px 24px 72px", display: "flex", flexDirection: "column", gap: "56px"}}>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 460px), 1fr))", gap: "28px 80px", alignItems: "end"}}>
 <div style={{display: "flex", flexDirection: "column", gap: "24px"}}>
 <p className="eb">How our range is built</p>
@@ -273,9 +273,9 @@ class StoryProducts extends React.Component {
 </div>
 </section>
 
-<section id="range" aria-labelledby="prem-title" style={{padding: "100px 24px 110px", scrollMarginTop: "80px", background: "#fff"}}>
+<section id="range" className="m-range" aria-labelledby="prem-title" style={{padding: "100px 24px 110px", scrollMarginTop: "80px", background: "#fff"}}>
 <div className="wrap" style={{display: "flex", flexDirection: "column", gap: "48px"}}>
-<div role="search" aria-labelledby="flt-title" style={{display: "flex", flexDirection: "column", gap: "18px", padding: "28px", borderRadius: "28px", background: "#F4F7FA"}}>
+<div className="flt" role="search" aria-labelledby="flt-title" style={{display: "flex", flexDirection: "column", gap: "18px", padding: "28px", borderRadius: "28px", background: "#F4F7FA"}}>
 <div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px"}}>
 <h2 id="flt-title" style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>{v.t.f.filterH}</h2>
 <div style={{display: "flex", alignItems: "center", gap: "14px"}}>
@@ -283,7 +283,7 @@ class StoryProducts extends React.Component {
 {(v.hasCrop) ? (<><button type="button" className="link" onClick={v.clearAll} style={{background: "none", border: "0", cursor: "pointer", fontFamily: "inherit", minHeight: "44px"}}>{v.t.f.clear}</button></>) : null}
 </div>
 </div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 170px), 1fr))", gap: "12px"}}>
+<div className="flt-g" style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 170px), 1fr))", gap: "12px"}}>
 <button type="button" className={v.allCls} aria-pressed={v.allOn} onClick={v.pickAll}><span className="gc-t">{v.t.crops.all}</span><span className="gc-s">{v.t.f.allSub}</span></button>
 {(v.cropGroups || []).map((g, g_i1) => (<React.Fragment key={g_i1}><button type="button" className={g.cls} aria-expanded={g.open} aria-controls="crop-chips" onClick={g.toggle}><span className="gc-t">{g.label}</span><span className="gc-s">{g.sub}</span><svg className="gc-c" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button></React.Fragment>))}
 </div>
@@ -302,23 +302,23 @@ class StoryProducts extends React.Component {
 </div>
 <p style={{margin: "0", fontSize: "16.5px", lineHeight: "1.7", color: "#342C2A"}}>Humic and fulvic compounds, amino acids and monosilicic acid, enriched with macro and micronutrients for flowering, fruiting and plantation crops.</p>
 </div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap: "48px 24px"}}>
+<div className="pgrid" style={{display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap: "48px 24px"}}>
 {(v.premiumItems || []).map((p, p_i3) => (<React.Fragment key={p_i3}>
-<article style={{display: "flex", flexDirection: "column"}}>
+<article className="pcard" style={{display: "flex", flexDirection: "column"}}>
 <a className="plate" href={'/products/' + p.key} tabIndex="-1" aria-hidden="true" onClick={p.open}>
 <img className="pbg" src={p.bg} alt="" />
 <span className="cs"></span>
 <img className="fade" onLoad={v.onImg} src={p.img} alt="" loading="lazy" style={{height: `${p.h}px`}} />
 </a>
-<div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px", marginTop: "20px"}}>
+<div className="pmeta" style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px", marginTop: "20px"}}>
 <div style={{minWidth: "0"}}>
 <p className="tnum" style={{margin: "0", fontSize: "13px", fontWeight: "500", color: "#0070AC"}}>{p.pack}</p>
-<h3 className="h3" style={{marginTop: "6px", fontSize: "21px", letterSpacing: ".03em"}}><a href={'/products/' + p.key} onClick={p.open} style={{color: "inherit", textDecoration: "none"}}>{p.name}</a></h3>
-<p className="p" style={{marginTop: "4px", fontSize: "15px"}}>{p.tag}</p>
+<h3 className="h3 pname" style={{marginTop: "6px", fontSize: "21px", letterSpacing: ".03em"}}><a href={'/products/' + p.key} onClick={p.open} style={{color: "inherit", textDecoration: "none"}}>{p.name}</a></h3>
+<p className="p ptag" style={{marginTop: "4px", fontSize: "15px"}}>{p.tag}</p>
 </div>
 <a className="plus" href={'/products/' + p.key} onClick={p.open} aria-label={p.viewLabel}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
 </div>
-<p style={{margin: "10px 0 0", fontSize: "13.5px", lineHeight: "1.55", color: "#57504D"}}>{p.withText}</p>
+<p className="pwith" style={{margin: "10px 0 0", fontSize: "13.5px", lineHeight: "1.55", color: "#57504D"}}>{p.withText}</p>
 </article>
 </React.Fragment>))}
 </div>
@@ -330,7 +330,7 @@ class StoryProducts extends React.Component {
 </section>
 
 {(v.advancedAny) ? (<>
-<section aria-labelledby="adv-title" style={{padding: "0 24px 120px", background: "#fff"}}>
+<section className="m-adv" aria-labelledby="adv-title" style={{padding: "0 24px 120px", background: "#fff"}}>
 <div className="wrap" style={{display: "flex", flexDirection: "column", gap: "48px"}}>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 460px), 1fr))", gap: "20px 80px", alignItems: "end", paddingTop: "28px", borderTop: "2px solid #06254F"}}>
 <div style={{display: "flex", flexDirection: "column", gap: "14px"}}>
@@ -339,23 +339,23 @@ class StoryProducts extends React.Component {
 </div>
 <p style={{margin: "0", fontSize: "16.5px", lineHeight: "1.7", color: "#342C2A"}}>Humic formulations with specific functional nutrients such as calcium, silicon and boron, for strong results at a competitive price.</p>
 </div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap: "48px 24px"}}>
+<div className="pgrid" style={{display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))", gap: "48px 24px"}}>
 {(v.advancedItems || []).map((p, p_i4) => (<React.Fragment key={p_i4}>
-<article style={{display: "flex", flexDirection: "column"}}>
+<article className="pcard" style={{display: "flex", flexDirection: "column"}}>
 <a className="plate" href={'/products/' + p.key} tabIndex="-1" aria-hidden="true" onClick={p.open}>
 <img className="pbg" src={p.bg} alt="" />
 <span className="cs"></span>
 <img className="fade" onLoad={v.onImg} src={p.img} alt="" loading="lazy" style={{height: `${p.h}px`}} />
 </a>
-<div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px", marginTop: "20px"}}>
+<div className="pmeta" style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "16px", marginTop: "20px"}}>
 <div style={{minWidth: "0"}}>
 <p className="tnum" style={{margin: "0", fontSize: "13px", fontWeight: "500", color: "#0070AC"}}>{p.pack}</p>
-<h3 className="h3" style={{marginTop: "6px", fontSize: "21px", letterSpacing: ".03em"}}><a href={'/products/' + p.key} onClick={p.open} style={{color: "inherit", textDecoration: "none"}}>{p.name}</a></h3>
-<p className="p" style={{marginTop: "4px", fontSize: "15px"}}>{p.tag}</p>
+<h3 className="h3 pname" style={{marginTop: "6px", fontSize: "21px", letterSpacing: ".03em"}}><a href={'/products/' + p.key} onClick={p.open} style={{color: "inherit", textDecoration: "none"}}>{p.name}</a></h3>
+<p className="p ptag" style={{marginTop: "4px", fontSize: "15px"}}>{p.tag}</p>
 </div>
 <a className="plus" href={'/products/' + p.key} onClick={p.open} aria-label={p.viewLabel}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
 </div>
-<p style={{margin: "10px 0 0", fontSize: "13.5px", lineHeight: "1.55", color: "#57504D"}}>{p.withText}</p>
+<p className="pwith" style={{margin: "10px 0 0", fontSize: "13.5px", lineHeight: "1.55", color: "#57504D"}}>{p.withText}</p>
 </article>
 </React.Fragment>))}
 </div>
@@ -363,7 +363,7 @@ class StoryProducts extends React.Component {
 </section>
 </>) : null}
 
-<section id="request" aria-labelledby="req-title" style={{padding: "120px 16px 16px", scrollMarginTop: "90px"}}>
+<section id="request" className="m-req" aria-labelledby="req-title" style={{padding: "120px 16px 16px", scrollMarginTop: "90px"}}>
 <div className="wrap" style={{position: "relative", borderRadius: "32px", overflow: "hidden", background: "#30318C", color: "#fff"}}>
 <div style={{position: "relative", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "24px", alignItems: "end"}}>
 <div style={{padding: "clamp(36px, 5vw, 80px)", display: "flex", flexDirection: "column", gap: "24px"}}>
@@ -383,9 +383,9 @@ class StoryProducts extends React.Component {
 </section>
 </main>
 
-<footer id="contact" style={{background: "#fff", padding: "80px 24px 32px", scrollMarginTop: "90px"}}>
+<footer id="contact" className="m-foot" style={{background: "#fff", padding: "80px 24px 32px", scrollMarginTop: "90px"}}>
 <div className="wrap" style={{display: "flex", flexDirection: "column", gap: "56px"}}>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: "40px"}}>
+<div className="m-foot-g" style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: "40px"}}>
 <div style={{display: "flex", flexDirection: "column", gap: "16px"}}>
 <img src="/img/logo-full.webp" alt="PT Artha Prima Humatindo — Leading in biostimulant and organic fertilizer" style={{width: "190px", height: "auto", display: "block"}} />
 <p style={{margin: "0", fontSize: "14px", lineHeight: "1.6", color: "#57504D", maxWidth: "260px"}}>Leading in biostimulant and organic fertilizer, from Riau since 2016.</p>
