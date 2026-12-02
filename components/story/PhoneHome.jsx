@@ -389,7 +389,7 @@ class PhoneHome extends React.Component {
     const s = this.state;
     const chapters = [
       { n: '01', t: 'It began with a rock beneath Sumatra.', b: 'Founded in Riau in January 2016, we saw that Sumatran lignite holds the humic substances that keep soil alive.', img: '/img/lignite-raw.webp', alt: 'Raw lignite from Sumatra', pos: '50% 85%' },
-      { n: '02', t: 'From ancient lignite to living soil.', b: 'We extract humic and fulvic compounds in stages, then formulate them into complete biostimulants.', img: '/img/factory.webp', alt: 'Humatindo head office and factory grounds in Pekanbaru', pos: '50% 45%' },
+      { n: '02', t: 'From ancient lignite to living soil.', b: 'We extract humic and fulvic compounds in stages, then formulate them into complete biostimulants.', img: '/img/factory.webp', alt: 'Humatindo factory grounds in Pekanbaru', pos: '50% 45%' },
       { n: '03', t: 'Growing alongside the people who grow our food.', b: 'Regenerative agriculture shapes four commitments: quality, soil, knowledge and responsibility.', img: '/img/farmer-tree.jpg', alt: 'A smiling farmer reaching up to tend the branches of a fruit tree', pos: '50% 60%' },
       { n: '04', t: 'From Riau to the rest of Asia.', b: 'In use across Sumatra, Java, Kalimantan and Sulawesi, and exported to six Asian markets.', img: '/img/moss-blue-real.webp', alt: '', pos: '50% 50%' }
     ];
@@ -397,21 +397,21 @@ class PhoneHome extends React.Component {
     const fmt = (n) => Math.round(n).toLocaleString('en-US');
     const stats = [
       { v: fmt(5000000 * p) + ' L', l: 'Biostimulant capacity each year' },
-      { v: fmt(9 * p), l: 'Formulations in two product lines' },
-      { v: fmt(6 * p), l: 'Export markets across Asia' },
+      { v: fmt(9 * p) + '+', l: 'Formulations in two product lines' },
+      { v: fmt(6 * p) + '+', l: 'Export markets across Asia' },
       { v: fmt(4 * p) + ' yrs', l: 'Shelf life of our formulations' }
     ];
     const stepData = [
-      { n: '1', t: 'Source', b: 'Lignite and leonardite from Sumatra, chosen for a balanced 6:4 humic-to-fulvic ratio.', img: '/img/lignite-raw.webp', alt: 'Raw lignite from Sumatra', pos: '50% 85%' },
+      { n: '1', t: 'Source', b: 'Lignite from Sumatra, chosen for a balanced 6:4 humic-to-fulvic ratio.', img: '/img/lignite-raw.webp', alt: 'Raw lignite from Sumatra', pos: '50% 85%' },
       { n: '2', t: 'Extract', b: 'Humic compounds are extracted in stages into a concentrate that is fully soluble, with no sediment.', img: '/img/factory.webp', alt: 'Humatindo production grounds in Pekanbaru', pos: '50% 45%' },
       { n: '3', t: 'Formulate', b: 'Combined with amino compounds, seaweed extract, monosilicic acid and essential micronutrients into complete biostimulants.', img: '/img/moss-blue-real-sm.webp', alt: '', pos: '50% 50%' }
     ];
     const steps = stepData.map((d, i) => ({ t: d.t, on: s.step === i, cls: s.step === i ? 'sg dk on' : 'sg dk', pick: () => this.setState({ step: i }) }));
     const missions = [
-      ['01', 'Quality you can rely on', 'Premium biostimulants with guaranteed quality standards, at competitive prices.'],
-      ['02', 'Restore the soil', 'Restoring, repairing and improving soil quality while reducing reliance on synthetic fertilizers.'],
-      ['03', 'Share what we know', 'Educating and empowering growers in sustainable practices that are effective, efficient and environmentally friendly.'],
-      ['04', 'Safe and responsible', 'Products and services that comply with government regulation, for agriculture that is safe and responsible.']
+      ['01', '', 'Producing premium-quality BIOSTIMULANTS and ORGANIC FERTILIZERS with guaranteed quality standards and competitive prices to support regenerative agricultural practices.'],
+      ['02', '', 'Becoming part of the regenerative agriculture solution by restoring, repairing, and improving soil quality, while reducing reliance on synthetic fertilizers.'],
+      ['03', '', 'Providing education and empowerment to customers regarding sustainable agricultural practices that are effective, efficient, and environmentally friendly.'],
+      ['04', '', 'Ensuring that products and services comply with government regulations, as part of a commitment to producing agricultural products that are safe and responsible.']
     ].map((m, i) => ({ n: m[0], t: m[1], b: m[2], open: s.acc === i, toggle: () => this.setState({ acc: s.acc === i ? -1 : i }) }));
     const reachData = [
       { t: 'Indonesia', note: 'Our products are used across Indonesia\'s main islands.', items: ['Sumatra', 'Java', 'Kalimantan', 'Sulawesi'] },
@@ -472,7 +472,7 @@ class PhoneHome extends React.Component {
 <div className="hov" style={{position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(4,22,44,.45) 0%, rgba(4,22,44,.2) 30%, rgba(4,22,44,.9) 100%)"}}></div>
 <div className="in px" style={{position: "relative", paddingTop: "120px", paddingBottom: "24px", display: "flex", flexDirection: "column", gap: "20px"}}>
 <p className="eb lt">Est. 2016 · Riau, Indonesia</p>
-<h1 id="m-hero-title" className="hero-h" style={{margin: "0", fontSize: "46px", lineHeight: "1", letterSpacing: "-.04em", fontWeight: "300", color: "#fff"}}>Restoring the soil <span style={{fontWeight: "600"}}>that feeds Asia.</span></h1>
+<h1 id="m-hero-title" className="hero-h" style={{margin: "0", fontSize: "46px", lineHeight: "1", letterSpacing: "-.04em", fontWeight: "300", color: "#fff"}}>Leading in <span style={{fontWeight: "600"}}>Biostimulant and Organic Fertilizer</span></h1>
 <p className="hsub" style={{margin: "0", maxWidth: "560px", fontSize: "16px", lineHeight: "1.6", color: "rgba(255,255,255,.88)"}}>Converting Sumatran lignite into humic biostimulants—empowering farmers to maximize productivity while preserving soil health.</p>
 <div style={{display: "flex", flexWrap: "wrap", gap: "10px"}}>
 <a className="btn btn-w" href="/about#origin">Discover our story</a>
@@ -501,11 +501,11 @@ class PhoneHome extends React.Component {
 <p className="eb">Who we are</p>
 <h2 id="m-who-title" style={{margin: "0", fontSize: "22px", lineHeight: "1.35", letterSpacing: "-.015em", fontWeight: "300", color: "#06254F"}}>PT Artha Prima Humatindo (APH) is a private Indonesian company that produces complete biostimulant formulations combining humic compounds, amino compounds, seaweed extract and essential micronutrients. We also produce humic and humin organic fertilisers.</h2>
 <p style={{margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#57504D"}}>The company was founded in Riau in January 2016, with a biostimulant production capacity of up to 5,000,000 litres. Our products are used across Indonesia and exported to Malaysia, Thailand, Vietnam, the Philippines, Bangladesh, Sri Lanka and Japan.</p>
-<p style={{margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#57504D"}}>We pioneered biostimulants made from a local raw material, Sumatran leonardite rock. It is a renewable production input and a complete, cost-effective solution to many of farming's challenges and the effects of climate change, on the way to regenerative agriculture.</p>
+<p style={{margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#57504D"}}>We pioneered biostimulants made from a local raw material, Sumatran lignite rock. It is a renewable production input and a complete, cost-effective solution to many of farming's challenges and the effects of climate change, on the way to regenerative agriculture.</p>
 </div>
 <figure style={{margin: "24px 0 0", display: "flex", flexDirection: "column", gap: "10px"}}>
-<div style={{position: "relative", height: "260px", borderRadius: "22px", overflow: "hidden", background: "#cbd9e3"}}><img src="/img/factory.webp" alt="Humatindo head office and factory grounds in Pekanbaru" loading="lazy" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%"}} /></div>
-<figcaption style={{fontSize: "13px", color: "#57504D"}}>Head office and production grounds, Pekanbaru, Riau.</figcaption>
+<div style={{position: "relative", height: "260px", borderRadius: "22px", overflow: "hidden", background: "#cbd9e3"}}><img src="/img/factory.webp" alt="Humatindo factory grounds in Pekanbaru" loading="lazy" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%"}} /></div>
+<figcaption style={{fontSize: "13px", color: "#57504D"}}>Factory and production grounds, Pekanbaru, Riau.</figcaption>
 </figure>
 </section>
 
@@ -526,8 +526,8 @@ class PhoneHome extends React.Component {
 <a className="btn btn-o" href="mailto:sales@humatindo.com">sales@humatindo.com</a>
 </div>
 <div style={{display: "grid", gap: "14px", paddingTop: "8px"}}>
-<a href="https://www.google.com/maps/search/?api=1&query=Jl.%20Riau%20No.%2018%20Air%20Hitam%20Payung%20Sekaki%20Pekanbaru" target="_blank" rel="noopener" style={{display: "flex", gap: "12px", alignItems: "flex-start", paddingTop: "14px", borderTop: "1px solid rgba(255,255,255,.25)", color: "#fff", textDecoration: "none"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FE0FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg><span style={{fontSize: "14.5px", lineHeight: "1.55"}}><strong style={{display: "block", fontSize: "12px", letterSpacing: ".12em", color: "#9FE0FF"}}>HEAD OFFICE · OPEN IN MAPS</strong>Jl. Riau No. 18, Air Hitam, Payung Sekaki, Pekanbaru, Riau 28291</span></a>
-<a href="https://www.google.com/maps/search/?api=1&query=Pergudangan%20Tunas%20Bitung%20Cikupa%20Tangerang" target="_blank" rel="noopener" style={{display: "flex", gap: "12px", alignItems: "flex-start", paddingTop: "14px", borderTop: "1px solid rgba(255,255,255,.25)", color: "#fff", textDecoration: "none"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FE0FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg><span style={{fontSize: "14.5px", lineHeight: "1.55"}}><strong style={{display: "block", fontSize: "12px", letterSpacing: ".12em", color: "#9FE0FF"}}>BRANCH OFFICE · OPEN IN MAPS</strong>Pergudangan Tunas Bitung, Blok C2 No. 7, Cikupa, Tangerang, Banten 15710</span></a>
+<a href="https://maps.app.goo.gl/YcrkyjtnGGWVeqXS7" target="_blank" rel="noopener" style={{display: "flex", gap: "12px", alignItems: "flex-start", paddingTop: "14px", borderTop: "1px solid rgba(255,255,255,.25)", color: "#fff", textDecoration: "none"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FE0FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg><span style={{fontSize: "14.5px", lineHeight: "1.55"}}><strong style={{display: "block", fontSize: "12px", letterSpacing: ".12em", color: "#9FE0FF"}}>HEAD OFFICE · OPEN IN MAPS</strong>Jl. Riau No. 18, Air Hitam, Payung Sekaki, Pekanbaru, Riau 28291</span></a>
+<a href="https://maps.app.goo.gl/swH9nxKgBSsAaCen6" target="_blank" rel="noopener" style={{display: "flex", gap: "12px", alignItems: "flex-start", paddingTop: "14px", borderTop: "1px solid rgba(255,255,255,.25)", color: "#fff", textDecoration: "none"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FE0FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg><span style={{fontSize: "14.5px", lineHeight: "1.55"}}><strong style={{display: "block", fontSize: "12px", letterSpacing: ".12em", color: "#9FE0FF"}}>BRANCH OFFICE · OPEN IN MAPS</strong>Pergudangan Tunas Bitung, Blok C2 No. 7, Cikupa, Tangerang, Banten 15710</span></a>
 </div>
 </div>
 </section>

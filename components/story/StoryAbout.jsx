@@ -112,7 +112,7 @@ class StoryAbout extends React.Component {
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "40px 32px"}}>
 <div className="stat gs-up"><span className="tnum" style={{fontSize: "clamp(40px, 4vw, 56px)", lineHeight: "1", fontWeight: "300", letterSpacing: "-.035em", color: "#06254F"}}>2016</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Established in Riau, Indonesia</span></div>
 <div className="stat gs-up"><span className="tnum" style={{fontSize: "clamp(40px, 4vw, 56px)", lineHeight: "1", fontWeight: "300", letterSpacing: "-.035em", color: "#06254F"}}>5,000,000 L</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Biostimulant production capacity each year</span></div>
-<div className="stat gs-up"><span className="tnum" style={{fontSize: "clamp(40px, 4vw, 56px)", lineHeight: "1", fontWeight: "300", letterSpacing: "-.035em", color: "#06254F"}}>9</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Biostimulant formulations across two product lines</span></div>
+<div className="stat gs-up"><span className="tnum" style={{fontSize: "clamp(40px, 4vw, 56px)", lineHeight: "1", fontWeight: "300", letterSpacing: "-.035em", color: "#06254F"}}>9+</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Biostimulant formulations across two product lines</span></div>
 <div className="stat gs-up"><span className="tnum" style={{fontSize: "clamp(40px, 4vw, 56px)", lineHeight: "1", fontWeight: "300", letterSpacing: "-.035em", color: "#06254F"}}>5</span><span style={{fontSize: "15px", lineHeight: "1.55", color: "#342C2A"}}>Business segments, from government projects to export</span></div>
 </div>
 </section><div className="wrap" style={{padding: "0 24px", display: "flex", flexDirection: "column", gap: "88px"}}>
@@ -122,8 +122,8 @@ class StoryAbout extends React.Component {
 </div>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "40px 88px", alignItems: "start"}}>
 <div className="gs-up" style={{display: "flex", flexDirection: "column", gap: "24px"}}>
-<p className="eb">Our mission</p>
-<h3 style={{margin: "0", fontSize: "clamp(28px, 2.8vw, 40px)", lineHeight: "1.12", letterSpacing: "-.025em", fontWeight: "300", color: "#06254F"}}>Four commitments <span style={{fontWeight: "600"}}>we hold ourselves to.</span></h3>
+<p className="eb">Mission</p>
+<h3 style={{margin: "0", fontSize: "clamp(28px, 2.8vw, 40px)", lineHeight: "1.12", letterSpacing: "-.025em", fontWeight: "300", color: "#06254F"}}>Concrete steps taken by the company</h3>
 <figure style={{margin: "16px 0 0", display: "flex", flexDirection: "column", gap: "12px"}}>
 <div style={{position: "relative", height: "clamp(280px, 30vw, 440px)", borderRadius: "24px", overflow: "hidden", background: "#b9c8a4"}}>
 <img className="fade" onLoad={v.onImg} src="/img/farmer-tree.jpg" alt="A smiling farmer reaching up to tend the branches of a fruit tree" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 60%"}} />
@@ -132,10 +132,10 @@ class StoryAbout extends React.Component {
 </figure>
 </div>
 <ol style={{listStyle: "none", margin: "0", padding: "0"}}>
-<li className="row gs-up"><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>01</span><div style={{display: "flex", flexDirection: "column", gap: "6px"}}><h4 style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>Quality you can rely on</h4><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "#342C2A"}}>Producing premium-quality biostimulants with guaranteed quality standards and competitive prices.</p></div></li>
-<li className="row gs-up"><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>02</span><div style={{display: "flex", flexDirection: "column", gap: "6px"}}><h4 style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>Restore the soil</h4><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "#342C2A"}}>Restoring, repairing and improving soil quality while reducing reliance on synthetic fertilizers.</p></div></li>
-<li className="row gs-up"><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>03</span><div style={{display: "flex", flexDirection: "column", gap: "6px"}}><h4 style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>Share what we know</h4><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "#342C2A"}}>Educating and empowering customers in sustainable practices that are effective, efficient and environmentally friendly.</p></div></li>
-<li className="row gs-up" style={{borderBottom: "1px solid rgba(6,37,79,.12)"}}><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>04</span><div style={{display: "flex", flexDirection: "column", gap: "6px"}}><h4 style={{margin: "0", fontSize: "20px", fontWeight: "600", color: "#06254F"}}>Safe and responsible</h4><p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "#342C2A"}}>Ensuring products and services comply with government regulation, for agriculture that is safe and responsible.</p></div></li>
+<li className="row gs-up"><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>01</span><p style={{margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#342C2A", alignSelf: "center"}}>Producing premium-quality BIOSTIMULANTS and ORGANIC FERTILIZERS with guaranteed quality standards and competitive prices to support regenerative agricultural practices.</p></li>
+<li className="row gs-up"><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>02</span><p style={{margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#342C2A", alignSelf: "center"}}>Becoming part of the regenerative agriculture solution by restoring, repairing, and improving soil quality, while reducing reliance on synthetic fertilizers.</p></li>
+<li className="row gs-up"><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>03</span><p style={{margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#342C2A", alignSelf: "center"}}>Providing education and empowerment to customers regarding sustainable agricultural practices that are effective, efficient, and environmentally friendly.</p></li>
+<li className="row gs-up" style={{borderBottom: "1px solid rgba(6,37,79,.12)"}}><span className="tnum" style={{fontSize: "30px", fontWeight: "300", color: "#0070AC", lineHeight: "1.1"}}>04</span><p style={{margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#342C2A", alignSelf: "center"}}>Ensuring that products and services comply with government regulations, as part of a commitment to producing agricultural products that are safe and responsible.</p></li>
 </ol>
 </div>
 </div>
@@ -194,9 +194,9 @@ class StoryAbout extends React.Component {
 </div>
 <figure className="gs-up" style={{margin: "0", padding: "0 16px"}}>
 <div className="wrap" style={{position: "relative", height: "clamp(360px, 46vw, 680px)", borderRadius: "32px", overflow: "hidden", background: "#cbd9e3"}}>
-<img className="fade px-img" onLoad={v.onImg} src="/img/factory.webp" alt="Humatindo head office and factory grounds in Pekanbaru" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%"}} />
+<img className="fade px-img" onLoad={v.onImg} src="/img/factory.webp" alt="Humatindo factory grounds in Pekanbaru" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%"}} />
 </div>
-<figcaption className="wrap" style={{padding: "14px 8px 0", fontSize: "13px", color: "#57504D"}}>Head office and production grounds, Pekanbaru, Riau.</figcaption>
+<figcaption className="wrap" style={{padding: "14px 8px 0", fontSize: "13px", color: "#57504D"}}>Factory and production grounds, Pekanbaru, Riau.</figcaption>
 </figure></section>
 
 <section id="reach" aria-labelledby="reach-title" className="wrap" style={{padding: "0 24px 130px", scrollMarginTop: "80px", display: "flex", flexDirection: "column", gap: "64px"}}>
@@ -245,8 +245,8 @@ class StoryAbout extends React.Component {
 </div>
 </div>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "32px", alignContent: "end"}}>
-<div style={{display: "flex", flexDirection: "column", gap: "10px", paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,.3)"}}><h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#9FE0FF"}}>Head office</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#fff"}}>Jl. Riau No. 18, Kel. Air Hitam, Kec. Payung Sekaki, Pekanbaru, Riau 28291</p><a className="mlink" href="https://www.google.com/maps/search/?api=1&query=Jl.%20Riau%20No.%2018%20Air%20Hitam%20Payung%20Sekaki%20Pekanbaru" target="_blank" rel="noopener" style={{color: "#fff"}}>Open in Google Maps</a></div>
-<div style={{display: "flex", flexDirection: "column", gap: "10px", paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,.3)"}}><h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#9FE0FF"}}>Branch office</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#fff"}}>Pergudangan Tunas Bitung, Blok C2 No. 7, Pasir Jaya, Cikupa, Tangerang, Banten 15710</p><a className="mlink" href="https://www.google.com/maps/search/?api=1&query=Pergudangan%20Tunas%20Bitung%20Cikupa%20Tangerang" target="_blank" rel="noopener" style={{color: "#fff"}}>Open in Google Maps</a></div>
+<div style={{display: "flex", flexDirection: "column", gap: "10px", paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,.3)"}}><h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#9FE0FF"}}>Head office</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#fff"}}>Jl. Riau No. 18, Kel. Air Hitam, Kec. Payung Sekaki, Pekanbaru, Riau 28291</p><a className="mlink" href="https://maps.app.goo.gl/YcrkyjtnGGWVeqXS7" target="_blank" rel="noopener" style={{color: "#fff"}}>Open in Google Maps</a></div>
+<div style={{display: "flex", flexDirection: "column", gap: "10px", paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,.3)"}}><h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#9FE0FF"}}>Branch office</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#fff"}}>Pergudangan Tunas Bitung, Blok C2 No. 7, Pasir Jaya, Cikupa, Tangerang, Banten 15710</p><a className="mlink" href="https://maps.app.goo.gl/swH9nxKgBSsAaCen6" target="_blank" rel="noopener" style={{color: "#fff"}}>Open in Google Maps</a></div>
 </div>
 </div>
 </section>

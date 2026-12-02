@@ -122,7 +122,7 @@ class AboutPage extends React.Component {
         why: { h: 'Heavy tropical rain washes nutrients out of the soil. Humic substances help hold them in.', photoAlt: 'Raw lignite from Sumatra', cap: 'Sumatran lignite, our raw material', steps: [
           { n: '01', h: 'The challenge', b: 'Year-round rain and sunshine speed up land degradation. Intensive monoculture lowers soil organic carbon, and heavy rain leaches potassium, sodium, calcium and magnesium.' },
           { n: '02', h: 'The answer', b: 'Humic substances (humic acid, fulvic acid and humin) act as soil conditioners that raise cation exchange capacity: a suitable, affordable technology for tropical land.' },
-          { n: '03', h: 'Our source', b: 'Leonardite and lignite from Sumatra, formed by tropical weathering and high microbial activity, with a balanced 6:4 humic-to-fulvic acid content for a quick response through soil or leaf.' }
+          { n: '03', h: 'Our source', b: 'Lignite from Sumatra, formed by tropical weathering and high microbial activity, with a balanced 6:4 humic-to-fulvic acid content for a quick response through soil or leaf.' }
         ] },
         vm: { vLabel: 'Our vision', mLabel: 'Our mission', vision: 'To become a leading company in developing and providing high-quality, consistent, innovative and competitive biostimulant solutions that support sustainable agriculture in Indonesia.', missions: [
           { n: '01', h: 'Premium quality', b: 'Develop and produce premium-quality biostimulants with assured quality standards and competitive pricing for modern, efficient farming.' },
@@ -149,7 +149,7 @@ class AboutPage extends React.Component {
         why: { h: 'Hujan tropis yang tinggi mencuci hara dari tanah. Senyawa humat membantu menahannya.', photoAlt: 'Lignit mentah dari Sumatera', cap: 'Lignit Sumatera, bahan baku kami', steps: [
           { n: '01', h: 'Tantangannya', b: 'Hujan dan sinar matahari sepanjang tahun mempercepat degradasi lahan. Monokultur intensif menurunkan C-organik tanah, dan curah hujan tinggi mencuci kalium, natrium, kalsium, dan magnesium.' },
           { n: '02', h: 'Solusinya', b: 'Senyawa humat (asam humat, asam fulvat, dan humin) berperan sebagai pembenah tanah yang meningkatkan kapasitas tukar kation: teknologi yang cocok dan terjangkau untuk lahan tropis.' },
-          { n: '03', h: 'Sumber kami', b: 'Leonardit dan lignit dari Sumatera, terbentuk dari pelapukan iklim tropis dan aktivitas mikrob tinggi, dengan kandungan asam humat dan fulvat seimbang (6:4) yang cepat direspons tanaman lewat tanah maupun daun.' }
+          { n: '03', h: 'Sumber kami', b: 'Lignit dari Sumatera, terbentuk dari pelapukan iklim tropis dan aktivitas mikrob tinggi, dengan kandungan asam humat dan fulvat seimbang (6:4) yang cepat direspons tanaman lewat tanah maupun daun.' }
         ] },
         vm: { vLabel: 'Visi kami', mLabel: 'Misi kami', vision: 'Menjadi perusahaan terdepan dalam pengembangan dan penyediaan varian biostimulan berkualitas tinggi yang konsisten, inovatif, dan berdaya saing, untuk mendukung terwujudnya pertanian berkelanjutan di Indonesia.', missions: [
           { n: '01', h: 'Kualitas premium', b: 'Menghasilkan produk biostimulan berkualitas premium dengan standar mutu terjamin dan harga kompetitif untuk praktik pertanian modern.' },
@@ -260,7 +260,7 @@ class AboutPage extends React.Component {
 </svg>
 <h3 className="h3" style={{marginTop: "16px"}}>{v.t.loc.hqH}</h3>
 <p className="p" style={{marginTop: "10px", fontSize: "15px"}}>Jl. Riau No. 18, Kel. Air Hitam, Kec. Payung Sekaki, Pekanbaru, Riau 28291</p>
-<a className="link" href="https://www.google.com/maps/search/?api=1&query=Jl.%20Riau%20No.%2018%20Air%20Hitam%20Payung%20Sekaki%20Pekanbaru" target="_blank" rel="noopener" style={{marginTop: "14px"}}>{v.t.loc.map}<svg className="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path>
+<a className="link" href="https://maps.app.goo.gl/YcrkyjtnGGWVeqXS7" target="_blank" rel="noopener" style={{marginTop: "14px"}}>{v.t.loc.map}<svg className="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path>
 </svg>
 </a>
 </div>
@@ -269,7 +269,7 @@ class AboutPage extends React.Component {
 </svg>
 <h3 className="h3" style={{marginTop: "16px"}}>{v.t.loc.brH}</h3>
 <p className="p" style={{marginTop: "10px", fontSize: "15px"}}>Kawasan Pergudangan dan Industri Tunas Bitung, Jl. Raya Serang KM 13 C2/7, Sukadamai, Kab. Tangerang, Banten 15710</p>
-<a className="link" href="https://www.google.com/maps/search/?api=1&query=Kawasan%20Pergudangan%20Tunas%20Bitung%20Jl.%20Raya%20Serang%20KM%2013%20Tangerang" target="_blank" rel="noopener" style={{marginTop: "14px"}}>{v.t.loc.map}<svg className="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path>
+<a className="link" href="https://maps.app.goo.gl/swH9nxKgBSsAaCen6" target="_blank" rel="noopener" style={{marginTop: "14px"}}>{v.t.loc.map}<svg className="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path>
 </svg>
 </a>
 </div>

@@ -465,7 +465,7 @@ class StoryHome extends React.Component {
 <div className="wrap" style={{position: "relative", width: "100%", padding: "160px 24px 40px", display: "flex", flexDirection: "column", gap: "72px"}}>
 <div className="in" style={{display: "flex", flexDirection: "column", gap: "28px", maxWidth: "980px"}}>
 <p className="eb lt">Est. 2016 · Riau, Indonesia</p>
-<h1 id="hero-title" style={{margin: "0", fontSize: "clamp(48px, 7.4vw, 112px)", lineHeight: ".98", letterSpacing: "-.04em", fontWeight: "300", color: "#fff"}}>Restoring the soil <span style={{fontWeight: "600"}}>that feeds Asia.</span></h1>
+<h1 id="hero-title" style={{margin: "0", fontSize: "clamp(48px, 7.4vw, 112px)", lineHeight: ".98", letterSpacing: "-.04em", fontWeight: "300", color: "#fff"}}>Leading in <span style={{fontWeight: "600"}}>Biostimulant and Organic Fertilizer</span></h1>
 <p className="hsub" style={{margin: "0", maxWidth: "620px", fontSize: "clamp(17px, 1.5vw, 20px)", lineHeight: "1.6", color: "rgba(255,255,255,.88)"}}>Converting Sumatran lignite into humic biostimulants—empowering farmers to maximize productivity while preserving soil health.</p>
 <div style={{display: "flex", flexWrap: "wrap", gap: "12px"}}>
 <a className="btn btn-w" href="/about#origin">Discover our story</a>
@@ -499,13 +499,13 @@ class StoryHome extends React.Component {
 </div>
 <div className="gs-up" style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "24px 64px", maxWidth: "1180px"}}>
 <p style={{margin: "0", fontSize: "17px", lineHeight: "1.7", color: "#57504D"}}>The company was founded in Riau in January 2016, with a biostimulant production capacity of up to 5,000,000 litres. Our products are used across Indonesia and exported to Malaysia, Thailand, Vietnam, the Philippines, Bangladesh, Sri Lanka and Japan.</p>
-<p style={{margin: "0", fontSize: "17px", lineHeight: "1.7", color: "#57504D"}}>We pioneered biostimulants made from a local raw material, Sumatran leonardite rock. It is a renewable production input and a complete, cost-effective solution to many of farming's challenges and the effects of climate change, on the way to regenerative agriculture.</p>
+<p style={{margin: "0", fontSize: "17px", lineHeight: "1.7", color: "#57504D"}}>We pioneered biostimulants made from a local raw material, Sumatran lignite rock. It is a renewable production input and a complete, cost-effective solution to many of farming's challenges and the effects of climate change, on the way to regenerative agriculture.</p>
 </div>
 <figure className="gs-up" style={{margin: "0", display: "flex", flexDirection: "column", gap: "14px"}}>
 <div style={{position: "relative", height: "clamp(320px, 42vw, 600px)", borderRadius: "24px", overflow: "hidden", background: "#cbd9e3"}}>
-<img className="fade" onLoad={v.onImg} src="/img/factory.webp" alt="Humatindo head office and factory grounds in Pekanbaru" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%"}} />
+<img className="fade" onLoad={v.onImg} src="/img/factory.webp" alt="Humatindo factory grounds in Pekanbaru" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 45%"}} />
 </div>
-<figcaption style={{fontSize: "13px", color: "#57504D"}}>Head office and production grounds, Pekanbaru, Riau.</figcaption>
+<figcaption style={{fontSize: "13px", color: "#57504D"}}>Factory and production grounds, Pekanbaru, Riau.</figcaption>
 </figure>
 </div>
 </section>
@@ -542,8 +542,8 @@ class StoryHome extends React.Component {
 </div>
 </div>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "32px", alignContent: "end"}}>
-<div style={{display: "flex", flexDirection: "column", gap: "10px", paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,.3)"}}><h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#9FE0FF"}}>Head office</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#fff"}}>Jl. Riau No. 18, Kel. Air Hitam, Kec. Payung Sekaki, Pekanbaru, Riau 28291</p></div>
-<div style={{display: "flex", flexDirection: "column", gap: "10px", paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,.3)"}}><h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#9FE0FF"}}>Branch office</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#fff"}}>Pergudangan Tunas Bitung, Blok C2 No. 7, Pasir Jaya, Cikupa, Tangerang, Banten 15710</p></div>
+<div style={{display: "flex", flexDirection: "column", gap: "10px", paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,.3)"}}><h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#9FE0FF"}}>Head office</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#fff"}}>Jl. Riau No. 18, Kel. Air Hitam, Kec. Payung Sekaki, Pekanbaru, Riau 28291</p><a href="https://maps.app.goo.gl/YcrkyjtnGGWVeqXS7" target="_blank" rel="noopener" style={{display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "15px", fontWeight: "600", textDecoration: "none", color: "#fff"}}>Open in Google Maps</a></div>
+<div style={{display: "flex", flexDirection: "column", gap: "10px", paddingTop: "20px", borderTop: "1px solid rgba(255,255,255,.3)"}}><h3 style={{margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "#9FE0FF"}}>Branch office</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "#fff"}}>Pergudangan Tunas Bitung, Blok C2 No. 7, Pasir Jaya, Cikupa, Tangerang, Banten 15710</p><a href="https://maps.app.goo.gl/swH9nxKgBSsAaCen6" target="_blank" rel="noopener" style={{display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "15px", fontWeight: "600", textDecoration: "none", color: "#fff"}}>Open in Google Maps</a></div>
 </div>
 </div>
 </section>

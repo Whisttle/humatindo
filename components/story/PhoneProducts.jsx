@@ -8,18 +8,11 @@ import './PhoneProducts.css';
 class PhoneProducts extends React.Component {
   constructor(...a) {
     super(...a);
-    this.state = { line: 'premium', open: null, foot: -1, bar: false };
+    this.state = { line: 'premium', foot: -1, bar: false };
     this.setRoot = (el) => { this.root = el; };
-    this.setCloseBtn = (el) => { this.closeBtn = el; };
-    this.close = () => this.setState({ open: null });
-    this.onKey = (ev) => { if (ev.key === 'Escape') this.setState({ open: null }); };
-    const step = (d) => { const L = this.data().filter((p) => p.line === this.state.line); const i = L.findIndex((p) => p.key === this.state.open); if (i < 0) return; this.setState({ open: L[(i + d + L.length) % L.length].key }); };
-    this.prevP = () => step(-1);
-    this.nextP = () => step(1);
   }
 
   componentDidMount() { this._alive = true; setTimeout(() => this.bindScroll(), 0); }
-  componentDidUpdate(pp, ps) { if (this.state.open && !ps.open && this.closeBtn) { try { this.closeBtn.focus(); } catch (e) {} } }
   componentWillUnmount() { this._alive = false; if (this._sc && this._onScroll) this._sc.removeEventListener('scroll', this._onScroll); }
 
   findScroller() {
@@ -80,8 +73,8 @@ class PhoneProducts extends React.Component {
         en: { tag: 'Amino acid and copper biostimulant', desc: 'Amino acids stimulate growth and flowering and optimise fruit shape, colour, taste and aroma. Copper (Cu²⁺) supports immunity against fungal, bacterial and viral disease, with humic acid as a biocatalyst.', ben: ['Better fruit shape, colour, taste and aroma', 'Longer fruit shelf life', 'Fulvic acid stimulates germination and growth'], crops: 'Rice, corn, porang, legumes, chili, potato, tomato, eggplant, cucumber, melon, watermelon, strawberry, fruit trees', use: 'Spray 1–2 mL/L every 7–14 days for food crops and horticulture; drench 3–5 mL/L every 15–30 days.' },
         id: { tag: 'Biostimulan asam amino dan tembaga', desc: 'Asam amino menjadi biostimulan pertumbuhan, pembungaan, serta optimalisasi bentuk, warna, rasa, dan aroma buah. Tembaga (Cu²⁺) meningkatkan imunitas terhadap penyakit akibat jamur, bakteri, dan virus, dengan asam humat sebagai biokatalisator.', ben: ['Bentuk, warna, rasa, dan aroma buah lebih baik', 'Masa simpan buah lebih panjang', 'Asam fulvat merangsang perkecambahan dan pertumbuhan'], crops: 'Padi, jagung, porang, kacang-kacangan, cabai, kentang, tomat, terung, timun, melon, semangka, stroberi, tanaman buah', use: 'Semprot 1–2 mL/L setiap 7–14 hari untuk tanaman pangan dan hortikultura; kocor 3–5 mL/L setiap 15–30 hari.' } },
       { key: 'terahumic', name: 'TERAHUMIC', line: 'advanced', img: I.terahumic, h: 260, bigH: 400, pack: '500 mL', crops: ['food', 'horti', 'fruit', 'plantation'], with: ['si', 'ca'],
-        en: { tag: 'Liquid humic soil conditioner', desc: 'A biostimulant from humic substances, essential for soil fertility and plant health, extracted from high-quality Sumatran leonardite and lignite with a balanced humic and fulvic acid content.', ben: ['Raises soil CEC to hold nutrients and water', 'Improves soil biology and stabilises pH', 'Increases resistance to abiotic and biotic stress'], crops: 'Food crops, horticulture, fruit trees and plantations', use: 'See the product sheet for dose and interval by crop.' },
-        id: { tag: 'Pembenah tanah senyawa humat cair', desc: 'Biostimulan dari senyawa humat yang penting bagi kesuburan tanah dan kesehatan tanaman, diekstraksi dari leonardit dan lignit Sumatera berkualitas tinggi dengan kandungan asam humat dan fulvat yang seimbang.', ben: ['Meningkatkan KTK tanah untuk menyimpan hara dan air', 'Memperbaiki biologi tanah dan menstabilkan pH', 'Meningkatkan ketahanan terhadap cekaman abiotik dan biotik'], crops: 'Tanaman pangan, hortikultura, tanaman buah, dan perkebunan', use: 'Lihat lembar produk untuk dosis dan interval per tanaman.' } },
+        en: { tag: 'Liquid humic soil conditioner', desc: 'A biostimulant from humic substances, essential for soil fertility and plant health, extracted from high-quality Sumatran lignite with a balanced humic and fulvic acid content.', ben: ['Raises soil CEC to hold nutrients and water', 'Improves soil biology and stabilises pH', 'Increases resistance to abiotic and biotic stress'], crops: 'Food crops, horticulture, fruit trees and plantations', use: 'See the product sheet for dose and interval by crop.' },
+        id: { tag: 'Pembenah tanah senyawa humat cair', desc: 'Biostimulan dari senyawa humat yang penting bagi kesuburan tanah dan kesehatan tanaman, diekstraksi dari lignit Sumatera berkualitas tinggi dengan kandungan asam humat dan fulvat yang seimbang.', ben: ['Meningkatkan KTK tanah untuk menyimpan hara dan air', 'Memperbaiki biologi tanah dan menstabilkan pH', 'Meningkatkan ketahanan terhadap cekaman abiotik dan biotik'], crops: 'Tanaman pangan, hortikultura, tanaman buah, dan perkebunan', use: 'Lihat lembar produk untuk dosis dan interval per tanaman.' } },
       { key: 'samhumat-bc', name: 'SAMHUMAT BASIC COMPOUND', line: 'specialty', img: I.bag, h: 270, bigH: 400, pack: '10 kg', crops: ['food', 'horti', 'fruit', 'plantation'], with: ['ha', 'fa'],
         en: { tag: 'Powdered organic fertilizer with humates', desc: 'A powdered soil conditioner with humic and fulvic acids that improves soil biology, chelates toxic Al³⁺ and releases OH⁻ ions to stabilise soil pH.', ben: ['Improves water retention, porosity and soil aggregate', 'Raises CEC so crops absorb nutrients better', 'Helps reduce the amount of synthetic fertilizer needed'], crops: 'Food crops, vegetables, flowers, fruit trees and plantations', use: 'Blend 500 g with every 50–100 kg of synthetic fertilizer, or dissolve 1–2 g/L for drenching or spraying.' },
         id: { tag: 'Pupuk organik tepung mengandung humat', desc: 'Pembenah tanah berbentuk tepung dengan asam humat dan fulvat yang meningkatkan kesehatan biologi tanah, mengkhelat racun Al³⁺, dan melepas ion OH⁻ sehingga pH tanah stabil.', ben: ['Meningkatkan retensi air, porositas, dan agregat tanah', 'Meningkatkan KTK sehingga hara lebih mudah diserap', 'Membantu menurunkan jumlah pupuk sintetis yang dibutuhkan'], crops: 'Tanaman pangan, sayuran, bunga, tanaman buah, dan perkebunan', use: 'Campurkan 500 g untuk setiap 50–100 kg pupuk sintetis, atau larutkan 1–2 g/L untuk pengocoran atau penyemprotan.' } }
@@ -98,17 +91,13 @@ class PhoneProducts extends React.Component {
     };
     const all = this.data().filter((p) => p.line === 'premium' || p.line === 'advanced');
     const inLine = all.filter((p) => p.line === s.line);
-    const view = (p, i, arr) => ({
-      key: p.key, name: p.name, img: p.img, pack: p.pack, tag: p.en.tag, desc: p.en.desc, ben: p.en.ben, crops: p.en.crops, use: p.en.use,
-      bg: '/img/moss-blue-real-sm.webp', alt: p.name + ' ' + p.pack, lineLabel: lineInfo[p.line].t + ' Biostimulant',
-      comp: (p.comp || []).map((r) => ({ k: compK[r[0]] || r[0], v: r[1] })), hasComp: !!p.comp,
-      wa: wa + encodeURIComponent('Hello Humatindo, I would like the product sheet for ' + p.name + '.'),
-      pos: (i + 1) + ' / ' + arr.length
-    });
-    const items = inLine.map((p, i) => Object.assign(view(p, i, inLine), { aria: 'View details: ' + p.name, delay: (i * 0.06).toFixed(2), open: () => this.setState({ open: p.key }) }));
+    // Each card links straight to its product page (/products/<key>), which carries the full dosage and details.
+    const items = inLine.map((p, i) => ({
+      key: p.key, name: p.name, img: p.img, pack: p.pack, tag: p.en.tag, bg: '/img/moss-blue-real-sm.webp',
+      href: '/products/' + p.key, aria: 'View details: ' + p.name, delay: (i * 0.06).toFixed(2),
+      open: () => { try { localStorage.setItem('hm_product', p.key); window.__hmProduct = p.key; } catch (e) {} }
+    }));
     const lines = ['premium', 'advanced'].map((k) => ({ t: lineInfo[k].t, n: all.filter((p) => p.line === k).length, on: s.line === k, cls: s.line === k ? 'sg on' : 'sg', pick: () => this.setState({ line: k }) }));
-    const oi = inLine.findIndex((p) => p.key === s.open);
-    const m = oi >= 0 ? view(inLine[oi], oi, inLine) : { ben: [], comp: [], hasComp: false };
     const footData = [
       { t: 'Company', links: [{ t: 'Home', h: '/', tg: '_self' }, { t: 'About us', h: '/about', tg: '_self' }] },
       { t: 'Contact', links: [{ t: 'sales@humatindo.com', h: 'mailto:sales@humatindo.com', tg: '_self' }, { t: '+62 877 8386 3777', h: 'tel:+6287783863777', tg: '_self' }] },
@@ -116,9 +105,9 @@ class PhoneProducts extends React.Component {
     ];
     const foot = footData.map((f, i) => ({ t: f.t, links: f.links, open: s.foot === i, rot: s.foot === i ? 180 : 0, toggle: () => this.setState({ foot: s.foot === i ? -1 : i }) }));
     return {
-      setRoot: this.setRoot, setCloseBtn: this.setCloseBtn, close: this.close, onKey: this.onKey, prevP: this.prevP, nextP: this.nextP,
-      lines, line: lineInfo[s.line], items, m, sheetOpen: oi >= 0, foot,
-      barCls: s.bar && oi < 0 ? 'bar' : 'bar off',
+      setRoot: this.setRoot,
+      lines, line: lineInfo[s.line], items, foot,
+      barCls: s.bar ? 'bar' : 'bar off',
       waHref: wa + encodeURIComponent('Hello Humatindo, I would like a product recommendation for my crop.')
     };
   }
@@ -159,14 +148,14 @@ class PhoneProducts extends React.Component {
 </div>
 <div className="grid" style={{marginTop: "24px"}}>
 {(v.items || []).map((p, p_i2) => (<React.Fragment key={p_i2}>
-<button type="button" className="card in" onClick={p.open} aria-label={p.aria} style={{animationDelay: `${p.delay}s`, animationDuration: ".6s"}}>
+<a className="card in" href={p.href} onClick={p.open} aria-label={p.aria} style={{animationDelay: `${p.delay}s`, animationDuration: ".6s"}}>
 <span className="plate"><img className="bg" src={p.bg} alt="" /><img className="bt" src={p.img} alt="" loading="lazy" style={{height: "78%"}} /><span className="plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></span></span>
 <span style={{display: "flex", flexDirection: "column", gap: "3px", padding: "0 2px"}}>
 <span className="tnum" style={{fontSize: "12px", fontWeight: "500", color: "#0070AC"}}>{p.pack}</span>
 <span style={{fontSize: "16px", fontWeight: "700", letterSpacing: ".03em", color: "#06254F"}}>{p.name}</span>
 <span style={{fontSize: "13px", lineHeight: "1.45", color: "#57504D"}}>{p.tag}</span>
 </span>
-</button>
+</a>
 </React.Fragment>))}
 </div>
 </section>
@@ -203,39 +192,6 @@ class PhoneProducts extends React.Component {
 <a className="btn btn-on" href={v.waHref} target="_blank" rel="noopener" style={{padding: "0 12px"}}>WhatsApp</a>
 <a className="btn btn-p" href="#m-request" style={{padding: "0 12px"}}>Ask for advice</a>
 </nav>
-
-{(v.sheetOpen) ? (<>
-<div onKeyDown={v.onKey}>
-<button type="button" aria-label="Close product details" onClick={v.close} style={{position: "fixed", inset: "0", zIndex: "80", border: "0", padding: "0", cursor: "pointer", background: "rgba(4,22,44,.5)", WebkitBackdropFilter: "blur(6px)", backdropFilter: "blur(6px)", animation: "fadeIn-m-products .3s both"}}></button>
-<div className="sheet" role="dialog" aria-modal="true" aria-labelledby="m-sh-title">
-<div style={{position: "sticky", top: "0", zIndex: "2", display: "flex", justifyContent: "center", padding: "10px 0 0"}}><span style={{width: "44px", height: "5px", borderRadius: "999px", background: "rgba(6,37,79,.2)"}}></span></div>
-<div style={{position: "relative", margin: "10px 14px 0", height: "300px", borderRadius: "20px", overflow: "hidden", display: "flex", alignItems: "flex-end", justifyContent: "center", background: "#3d4a2a"}}>
-<img src={v.m.bg} alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}} />
-<img className="float" src={v.m.img} alt={v.m.alt} style={{position: "relative", height: "250px", width: "auto", marginBottom: "18px", filter: "drop-shadow(0 20px 16px rgba(0,0,0,.5))"}} />
-<button type="button" ref={v.setCloseBtn} aria-label="Close" onClick={v.close} style={{position: "absolute", right: "12px", top: "12px", width: "44px", height: "44px", borderRadius: "50%", border: "0", background: "rgba(255,255,255,.92)", color: "#06254F", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-<button type="button" aria-label="Previous product" onClick={v.prevP} style={{position: "absolute", left: "12px", top: "50%", marginTop: "-22px", width: "44px", height: "44px", borderRadius: "50%", border: "0", background: "rgba(255,255,255,.85)", color: "#06254F", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
-<button type="button" aria-label="Next product" onClick={v.nextP} style={{position: "absolute", right: "12px", top: "50%", marginTop: "-22px", width: "44px", height: "44px", borderRadius: "50%", border: "0", background: "rgba(255,255,255,.85)", color: "#06254F", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
-<span className="tnum" style={{position: "absolute", left: "14px", bottom: "12px", minHeight: "28px", padding: "0 10px", borderRadius: "999px", display: "flex", alignItems: "center", background: "rgba(4,22,44,.6)", color: "#fff", fontSize: "12px", fontWeight: "600"}}>{v.m.pos}</span>
-</div>
-<div style={{padding: "20px 20px 28px", display: "flex", flexDirection: "column", gap: "14px"}}>
-<p className="tnum" style={{margin: "0", fontSize: "13px", fontWeight: "600", color: "#0070AC"}}>{v.m.lineLabel} · {v.m.pack}</p>
-<h2 id="m-sh-title" style={{margin: "-6px 0 0", fontSize: "30px", fontWeight: "700", letterSpacing: ".02em", color: "#06254F"}}>{v.m.name}</h2>
-<p style={{margin: "-4px 0 0", fontSize: "16px", fontWeight: "500", color: "#342C2A"}}>{v.m.tag}</p>
-<p style={{margin: "0", fontSize: "15px", lineHeight: "1.65", color: "#342C2A"}}>{v.m.desc}</p>
-<ul style={{listStyle: "none", margin: "0", padding: "0", display: "grid", gap: "10px"}}>
-{(v.m.ben || []).map((b, b_i5) => (<React.Fragment key={b_i5}><li style={{display: "flex", gap: "10px", alignItems: "flex-start", fontSize: "14.5px", lineHeight: "1.5", color: "#342C2A"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0070AC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "1px"}}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{b}</li></React.Fragment>))}
-</ul>
-<div style={{paddingTop: "12px", borderTop: "1px solid rgba(6,37,79,.1)"}}><h3 style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: ".12em", textTransform: "uppercase", color: "#57504D"}}>Target crops</h3><p style={{margin: "6px 0 0", fontSize: "14.5px", lineHeight: "1.6"}}>{v.m.crops}</p></div>
-<div style={{paddingTop: "12px", borderTop: "1px solid rgba(6,37,79,.1)"}}><h3 style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: ".12em", textTransform: "uppercase", color: "#57504D"}}>How to use</h3><p className="tnum" style={{margin: "6px 0 0", fontSize: "14.5px", lineHeight: "1.6"}}>{v.m.use}</p></div>
-{(v.m.hasComp) ? (<>
-<div style={{paddingTop: "12px", borderTop: "1px solid rgba(6,37,79,.1)"}}><h3 style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: ".12em", textTransform: "uppercase", color: "#57504D"}}>Composition</h3>
-<table className="tnum" style={{width: "100%", marginTop: "6px", borderCollapse: "collapse", fontSize: "14px"}}><tbody>{(v.m.comp || []).map((r, r_i6) => (<React.Fragment key={r_i6}><tr><th scope="row" style={{textAlign: "left", padding: "9px 0", fontWeight: "400", borderBottom: "1px solid rgba(6,37,79,.08)"}}>{r.k}</th><td style={{textAlign: "right", padding: "9px 0", fontWeight: "600", color: "#06254F", borderBottom: "1px solid rgba(6,37,79,.08)"}}>{r.v}</td></tr></React.Fragment>))}</tbody></table></div>
-</>) : null}
-<a className="btn btn-p" href={v.m.wa} target="_blank" rel="noopener" style={{marginTop: "6px"}}>Request the product sheet</a>
-</div>
-</div>
-</div>
-</>) : null}
 </div></>);
   }
 }

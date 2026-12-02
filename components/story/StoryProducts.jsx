@@ -9,9 +9,8 @@ import './StoryProducts.css';
 class StoryProducts extends React.Component {
   constructor(...a) {
     super(...a);
-    this.state = { lang: 'en', menu: false, ckOpen: false, ckPrefs: false, prefs: { analytics: false, marketing: false }, line: 'all', crops: [], q: '', open: null, fx: 0 };
+    this.state = { lang: 'en', menu: false, ckOpen: false, ckPrefs: false, prefs: { analytics: false, marketing: false }, line: 'all', crops: [], q: '', fx: 0 };
     this.setRoot = (el) => { this.root = el; };
-    this.setCloseBtn = (el) => { this.closeBtn = el; };
   }
 
   componentDidMount() {
@@ -29,8 +28,6 @@ class StoryProducts extends React.Component {
 
   componentDidUpdate(pp, ps) {
     this.markImgs();
-    if (this.state.open && !ps.open && this.closeBtn) { try { this.closeBtn.focus(); } catch (e) {} }
-    if (!this.state.open && ps.open && this._opener) { try { this._opener.focus(); } catch (e) {} }
   }
 
   componentWillUnmount() { window.removeEventListener('hm-lang', this._onLangP); this._alive = false; if (this._navSc && this._onNav) this._navSc.removeEventListener('scroll', this._onNav); clearTimeout(this._imgTimer); }
@@ -114,8 +111,8 @@ class StoryProducts extends React.Component {
         en: { tag: 'Amino acid and copper biostimulant', desc: 'Amino acids stimulate growth and flowering and optimise fruit shape, colour, taste and aroma. Copper (Cu²⁺) supports immunity against fungal, bacterial and viral disease, with humic acid as a biocatalyst.', ben: ['Better fruit shape, colour, taste and aroma', 'Longer fruit shelf life', 'Fulvic acid stimulates germination and growth'], crops: 'Rice, corn, porang, legumes, chili, potato, tomato, eggplant, cucumber, melon, watermelon, strawberry, fruit trees', use: 'Spray 1–2 mL/L every 7–14 days for food crops and horticulture; drench 3–5 mL/L every 15–30 days.' },
         id: { tag: 'Biostimulan asam amino dan tembaga', desc: 'Asam amino menjadi biostimulan pertumbuhan, pembungaan, serta optimalisasi bentuk, warna, rasa, dan aroma buah. Tembaga (Cu²⁺) meningkatkan imunitas terhadap penyakit akibat jamur, bakteri, dan virus, dengan asam humat sebagai biokatalisator.', ben: ['Bentuk, warna, rasa, dan aroma buah lebih baik', 'Masa simpan buah lebih panjang', 'Asam fulvat merangsang perkecambahan dan pertumbuhan'], crops: 'Padi, jagung, porang, kacang-kacangan, cabai, kentang, tomat, terung, timun, melon, semangka, stroberi, tanaman buah', use: 'Semprot 1–2 mL/L setiap 7–14 hari untuk tanaman pangan dan hortikultura; kocor 3–5 mL/L setiap 15–30 hari.' } },
       { key: 'terahumic', name: 'TERAHUMIC', line: 'advanced', img: I.terahumic, h: 260, bigH: 400, pack: '500 mL', crops: ['food', 'horti', 'fruit', 'plantation'], with: ['si', 'ca'],
-        en: { tag: 'Liquid humic soil conditioner', desc: 'A biostimulant from humic substances, essential for soil fertility and plant health, extracted from high-quality Sumatran leonardite and lignite with a balanced humic and fulvic acid content.', ben: ['Raises soil CEC to hold nutrients and water', 'Improves soil biology and stabilises pH', 'Increases resistance to abiotic and biotic stress'], crops: 'Food crops, horticulture, fruit trees and plantations', use: 'See the product sheet for dose and interval by crop.' },
-        id: { tag: 'Pembenah tanah senyawa humat cair', desc: 'Biostimulan dari senyawa humat yang penting bagi kesuburan tanah dan kesehatan tanaman, diekstraksi dari leonardit dan lignit Sumatera berkualitas tinggi dengan kandungan asam humat dan fulvat yang seimbang.', ben: ['Meningkatkan KTK tanah untuk menyimpan hara dan air', 'Memperbaiki biologi tanah dan menstabilkan pH', 'Meningkatkan ketahanan terhadap cekaman abiotik dan biotik'], crops: 'Tanaman pangan, hortikultura, tanaman buah, dan perkebunan', use: 'Lihat lembar produk untuk dosis dan interval per tanaman.' } },
+        en: { tag: 'Liquid humic soil conditioner', desc: 'A biostimulant from humic substances, essential for soil fertility and plant health, extracted from high-quality Sumatran lignite with a balanced humic and fulvic acid content.', ben: ['Raises soil CEC to hold nutrients and water', 'Improves soil biology and stabilises pH', 'Increases resistance to abiotic and biotic stress'], crops: 'Food crops, horticulture, fruit trees and plantations', use: 'See the product sheet for dose and interval by crop.' },
+        id: { tag: 'Pembenah tanah senyawa humat cair', desc: 'Biostimulan dari senyawa humat yang penting bagi kesuburan tanah dan kesehatan tanaman, diekstraksi dari lignit Sumatera berkualitas tinggi dengan kandungan asam humat dan fulvat yang seimbang.', ben: ['Meningkatkan KTK tanah untuk menyimpan hara dan air', 'Memperbaiki biologi tanah dan menstabilkan pH', 'Meningkatkan ketahanan terhadap cekaman abiotik dan biotik'], crops: 'Tanaman pangan, hortikultura, tanaman buah, dan perkebunan', use: 'Lihat lembar produk untuk dosis dan interval per tanaman.' } },
       { key: 'samhumat-bc', name: 'SAMHUMAT BASIC COMPOUND', line: 'specialty', img: I.bag, h: 270, bigH: 400, pack: '10 kg', crops: ['food', 'horti', 'fruit', 'plantation'], with: ['ha', 'fa'],
         en: { tag: 'Powdered organic fertilizer with humates', desc: 'A powdered soil conditioner with humic and fulvic acids that improves soil biology, chelates toxic Al³⁺ and releases OH⁻ ions to stabilise soil pH.', ben: ['Improves water retention, porosity and soil aggregate', 'Raises CEC so crops absorb nutrients better', 'Helps reduce the amount of synthetic fertilizer needed'], crops: 'Food crops, vegetables, flowers, fruit trees and plantations', use: 'Blend 500 g with every 50–100 kg of synthetic fertilizer, or dissolve 1–2 g/L for drenching or spraying.' },
         id: { tag: 'Pupuk organik tepung mengandung humat', desc: 'Pembenah tanah berbentuk tepung dengan asam humat dan fulvat yang meningkatkan kesehatan biologi tanah, mengkhelat racun Al³⁺, dan melepas ion OH⁻ sehingga pH tanah stabil.', ben: ['Meningkatkan retensi air, porositas, dan agregat tanah', 'Meningkatkan KTK sehingga hara lebih mudah diserap', 'Membantu menurunkan jumlah pupuk sintetis yang dibutuhkan'], crops: 'Tanaman pangan, sayuran, bunga, tanaman buah, dan perkebunan', use: 'Campurkan 500 g untuk setiap 50–100 kg pupuk sintetis, atau larutkan 1–2 g/L untuk pengocoran atau penyemprotan.' } }
@@ -178,9 +175,7 @@ class StoryProducts extends React.Component {
         toggleMkt: () => this.setState((s) => ({ prefs: Object.assign({}, s.prefs, { marketing: !s.prefs.marketing }) })),
         onQ: (ev) => { const v = ev.target.value; this.setState((s) => ({ q: v, fx: s.fx + 1 })); },
         clearAll: () => this.setState((s) => ({ q: '', line: 'all', crops: [], grp: null, fx: s.fx + 1 })),
-        pickAll: () => this.setState({ crops: [], grp: null }),
-        closeModal: () => this.setState({ open: null }),
-        onModalKey: (ev) => { if (ev.key === 'Escape') this.setState({ open: null }); }
+        pickAll: () => this.setState({ crops: [], grp: null })
       };
     }
     const cat = globalThis.HM_CATALOG || { crops: [], groups: [], products: {} };
@@ -223,16 +218,13 @@ class StoryProducts extends React.Component {
     });
     const openG = cropGroups.find((g) => g.id === grp);
     const shownText = t.f.showing + ' ' + shown + ' ' + t.f.of + ' ' + total + ' ' + t.f.results + (selNames.length ? ' ' + t.f.for + ' ' + selNames.join(', ').toLowerCase() : '');
-    const openP = this.state.open ? this.data().find((p) => p.key === this.state.open) : null;
-    const m = openP ? view(openP) : { ben: [], comp: [], hasComp: false, noComp: true };
     const pr = this.state.prefs;
     return Object.assign({}, this._h, {
-      setRoot: this.setRoot, hdrCls: this.state.navFloat ? 'hdr float' : 'hdr', navCls: this.state.navFloat ? 'nav float lg' : 'nav', setCloseBtn: this.setCloseBtn,
+      setRoot: this.setRoot, hdrCls: this.state.navFloat ? 'hdr float' : 'hdr', navCls: this.state.navFloat ? 'nav float lg' : 'nav',
       t, premiumItems, advancedItems, premiumCount: premiumItems.length, advancedCount: advancedItems.length,
       premiumAny: premiumItems.length > 0, advancedAny: advancedItems.length > 0, noneAtAll: shown === 0,
       cropGroups, shownText, hasCrop: crop !== 'all', allOn: crop === 'all' ? 'true' : 'false', allCls: crop === 'all' ? 'gc on' : 'gc',
       hasOpenGroup: !!openG, openItems: openG ? openG.items : [],
-      modal: !!openP, m,
       isEn: L === 'en', isId: L === 'id', thumbX: L === 'en' ? 0 : 40,
       segEn: L === 'en' ? 'seg on' : 'seg', segId: L === 'id' ? 'seg on' : 'seg',
       menu: this.state.menu,
@@ -411,47 +403,6 @@ class StoryProducts extends React.Component {
 </div>
 </footer>
 
-{(v.modal) ? (<>
-<div role="dialog" aria-modal="true" aria-labelledby="pm-title" onKeyDown={v.onModalKey} style={{position: "fixed", inset: "0", zIndex: "80", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px"}}>
-<button type="button" tabIndex="-1" aria-label={v.t.f.close} onClick={v.closeModal} style={{position: "absolute", inset: "0", border: "0", cursor: "pointer", background: "rgba(6,37,79,.4)", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)"}}></button>
-<div className="lg pop" style={{position: "relative", width: "100%", maxWidth: "1060px", maxHeight: "calc(100% - 24px)", overflow: "auto", borderRadius: "32px", padding: "16px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: "28px", background: "linear-gradient(150deg, rgba(255,255,255,.94), rgba(255,255,255,.84))"}}>
-<div style={{position: "relative", overflow: "hidden", minHeight: "440px", borderRadius: "16px", background: "#2f3d22", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "30px"}}>
-<img src={v.m.bg} alt="" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover"}} />
-<div className="float"><img src={v.m.img} alt={v.m.alt} style={{height: `${v.m.bigH}px`, maxHeight: "100%", width: "auto", display: "block", filter: "drop-shadow(0 26px 24px rgba(6,37,79,.28))"}} /></div>
-<div className="gshadow" style={{width: "180px", marginTop: "6px"}}></div>
-</div>
-<div style={{padding: "16px 12px 12px"}}>
-<div style={{display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px"}}>
-<p style={{margin: "0", fontSize: "13.5px", fontWeight: "500", color: "#0070AC"}}>{v.m.lineLabel} · <span className="tnum">{v.m.pack}</span></p>
-<button type="button" ref={v.setCloseBtn} className="plus" aria-label={v.t.f.close} onClick={v.closeModal} style={{width: "44px", height: "44px"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-</div>
-<h2 id="pm-title" style={{margin: "2px 0 0", fontSize: "clamp(30px, 3vw, 40px)", fontWeight: "700", letterSpacing: ".01em", color: "#06254F", lineHeight: "1.1"}}>{v.m.name}</h2>
-<p style={{margin: "6px 0 0", fontSize: "16px", fontWeight: "500", color: "#342C2A"}}>{v.m.tag}</p>
-<p className="p" style={{marginTop: "16px"}}>{v.m.desc}</p>
-<ul style={{listStyle: "none", padding: "0", margin: "20px 0 0", display: "grid", gap: "10px"}}>
-{(v.m.ben || []).map((b, b_i5) => (<React.Fragment key={b_i5}><li style={{display: "flex", gap: "12px", alignItems: "flex-start", fontSize: "15px", lineHeight: "1.5", color: "#342C2A"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0070AC" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "1px"}}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{b}</li></React.Fragment>))}
-</ul>
-<h3 style={{margin: "24px 0 0", fontSize: "14px", fontWeight: "600", color: "#06254F"}}>{v.t.f.crops}</h3>
-<p className="p" style={{marginTop: "6px", fontSize: "14.5px"}}>{v.m.crops}</p>
-<h3 style={{margin: "18px 0 0", fontSize: "14px", fontWeight: "600", color: "#06254F"}}>{v.t.f.use}</h3>
-<p className="p tnum" style={{marginTop: "6px", fontSize: "14.5px"}}>{v.m.use}</p>
-{(v.m.hasComp) ? (<>
-<h3 style={{margin: "18px 0 0", fontSize: "14px", fontWeight: "600", color: "#06254F"}}>{v.t.f.comp}</h3>
-<table className="tnum" style={{width: "100%", marginTop: "6px", borderCollapse: "collapse", fontSize: "14px"}}>
-<tbody>{(v.m.comp || []).map((r, r_i6) => (<React.Fragment key={r_i6}><tr><th scope="row" style={{textAlign: "left", padding: "9px 0", fontWeight: "400", color: "#342C2A", borderBottom: "1px solid rgba(6,37,79,.08)"}}>{r.k}</th><td style={{textAlign: "right", padding: "9px 0", fontWeight: "600", color: "#06254F", borderBottom: "1px solid rgba(6,37,79,.08)"}}>{r.v}</td></tr></React.Fragment>))}</tbody>
-</table>
-</>) : null}
-{(v.m.noComp) ? (<>
-<p style={{margin: "18px 0 0", fontSize: "14px", lineHeight: "1.55", color: "#57504D"}}>{v.t.f.compNote}</p>
-</>) : null}
-<div style={{marginTop: "26px", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center"}}>
-<a className="btn btn-p" href={v.m.wa} target="_blank" rel="noopener">{v.t.f.sheetLong}<svg className="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-<button type="button" className="link" onClick={v.closeModal} style={{background: "none", border: "0", cursor: "pointer", fontFamily: "inherit"}}>{v.t.f.back}</button>
-</div>
-</div>
-</div>
-</div>
-</>) : null}
 
 {(v.ckOpen) ? (<>
 <div className="lg in" role="dialog" aria-modal="false" aria-labelledby="ck-title" style={{position: "fixed", left: "20px", bottom: "20px", zIndex: "70", width: "min(420px, calc(100% - 40px))", borderRadius: "28px", padding: "24px", animationDelay: ".8s"}}>

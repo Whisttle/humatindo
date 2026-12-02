@@ -67,28 +67,28 @@ class PhoneAbout extends React.Component {
     const stats = [
       { v: s.prog >= 1 ? '2016' : String(Math.round(1990 + 26 * p)), l: 'Established in Riau' },
       { v: fmt(5000000 * p) + ' L', l: 'Biostimulant capacity each year' },
-      { v: fmt(9 * p), l: 'Formulations in two lines' },
+      { v: fmt(9 * p) + '+', l: 'Formulations in two lines' },
       { v: fmt(5 * p), l: 'Business segments served' }
     ];
     const why = [
       { n: '01', t: 'The challenge', b: 'Year-round rain and sunshine speed up land degradation. Monoculture lowers soil organic carbon, and heavy rain leaches potassium, sodium, calcium and magnesium.' },
       { n: '02', t: 'The answer', b: 'Humic acid, fulvic acid and humin act as soil conditioners that raise cation exchange capacity: a suitable, affordable technology for tropical land.' },
-      { n: '03', t: 'Our source', b: 'Leonardite and lignite from Sumatra, formed by tropical weathering and high microbial activity, with a balanced 6:4 humic-to-fulvic content.' }
+      { n: '03', t: 'Our source', b: 'Lignite from Sumatra, formed by tropical weathering and high microbial activity, with a balanced 6:4 humic-to-fulvic content.' }
     ];
     const missions = [
-      ['01', 'Quality you can rely on', 'Producing premium-quality biostimulants with guaranteed quality standards and competitive prices.'],
-      ['02', 'Restore the soil', 'Restoring, repairing and improving soil quality while reducing reliance on synthetic fertilizers.'],
-      ['03', 'Share what we know', 'Educating and empowering customers in sustainable practices that are effective, efficient and environmentally friendly.'],
-      ['04', 'Safe and responsible', 'Ensuring products and services comply with government regulation, for agriculture that is safe and responsible.']
-    ].map((m, i) => ({ n: m[0], t: m[1], b: m[2], open: s.acc === i, toggle: () => this.setState({ acc: s.acc === i ? -1 : i }) }));
+      ['01', 'Producing premium-quality BIOSTIMULANTS and ORGANIC FERTILIZERS with guaranteed quality standards and competitive prices to support regenerative agricultural practices.'],
+      ['02', 'Becoming part of the regenerative agriculture solution by restoring, repairing, and improving soil quality, while reducing reliance on synthetic fertilizers.'],
+      ['03', 'Providing education and empowerment to customers regarding sustainable agricultural practices that are effective, efficient, and environmentally friendly.'],
+      ['04', 'Ensuring that products and services comply with government regulations, as part of a commitment to producing agricultural products that are safe and responsible.']
+    ].map((m) => ({ n: m[0], b: m[1] }));
     const qData = [
       { t: 'Quality', items: ['ISO 9001:2015 quality management', 'Product quality control', 'A consistent production process', 'A focus on what agriculture actually needs'] },
       { t: 'Local materials', items: ['Local raw materials from Sumatra', 'Solutions for agricultural challenges', 'Greater efficiency for growers', 'Support for regenerative agriculture'] }
     ];
     const qTabs = qData.map((q, i) => ({ t: q.t, on: s.q === i, cls: s.q === i ? 'sg on' : 'sg', pick: () => this.setState({ q: i }) }));
     const offices = [
-      { t: 'Head office', a: 'Jl. Riau No. 18, Kel. Air Hitam, Kec. Payung Sekaki, Pekanbaru, Riau 28291', map: 'https://www.google.com/maps/search/?api=1&query=Jl.%20Riau%20No.%2018%20Air%20Hitam%20Payung%20Sekaki%20Pekanbaru' },
-      { t: 'Branch office', a: 'Pergudangan Tunas Bitung, Blok C2 No. 7, Pasir Jaya, Cikupa, Tangerang, Banten 15710', map: 'https://www.google.com/maps/search/?api=1&query=Pergudangan%20Tunas%20Bitung%20Cikupa%20Tangerang' }
+      { t: 'Head office', a: 'Jl. Riau No. 18, Kel. Air Hitam, Kec. Payung Sekaki, Pekanbaru, Riau 28291', map: 'https://maps.app.goo.gl/YcrkyjtnGGWVeqXS7' },
+      { t: 'Branch office', a: 'Pergudangan Tunas Bitung, Blok C2 No. 7, Pasir Jaya, Cikupa, Tangerang, Banten 15710', map: 'https://maps.app.goo.gl/swH9nxKgBSsAaCen6' }
     ];
     const footData = [
       { t: 'Company', links: [{ t: 'Home', h: '/', tg: '_self' }, { t: 'Products', h: '/products', tg: '_self' }] },
@@ -132,15 +132,15 @@ class PhoneAbout extends React.Component {
 {(v.stats || []).map((s, s_i1) => (<React.Fragment key={s_i1}><div className="stat"><span className="v tnum">{s.v}</span><span className="l">{s.l}</span></div></React.Fragment>))}
 </div>
 <figure style={{margin: "24px 0 0", display: "flex", flexDirection: "column", gap: "10px"}}>
-<div style={{position: "relative", height: "260px", borderRadius: "22px", overflow: "hidden", background: "#cbd9e3"}}><img src="/img/factory.webp" alt="Humatindo head office and factory grounds in Pekanbaru" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%"}} /></div>
-<figcaption style={{fontSize: "13px", color: "#57504D"}}>Head office and production grounds, Pekanbaru, Riau.</figcaption>
+<div style={{position: "relative", height: "260px", borderRadius: "22px", overflow: "hidden", background: "#cbd9e3"}}><img src="/img/factory.webp" alt="Humatindo factory grounds in Pekanbaru" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%"}} /></div>
+<figcaption style={{fontSize: "13px", color: "#57504D"}}>Factory and production grounds, Pekanbaru, Riau.</figcaption>
 </figure>
 </section>
 
 <section id="m-origin" aria-labelledby="m-origin-title" className="px" style={{paddingTop: "56px", scrollMarginTop: "80px"}}>
 <div className="t2" style={{display: "flex", flexDirection: "column", gap: "18px"}}>
 <div style={{display: "flex", flexDirection: "column", gap: "16px"}}><p className="eb">Our origin</p><h2 id="m-origin-title" className="h2">It began with a rock <b>beneath Sumatra.</b></h2></div>
-<p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.7"}}>Humatindo was established in Riau in January 2016 on a simple conviction: Indonesia's own geology holds an answer to its soil challenges. Sumatran lignite and leonardite are rich in humic substances, the organic matter that keeps healthy soil alive.</p>
+<p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.7"}}>Humatindo was established in Riau in January 2016 on a simple conviction: Indonesia's own geology holds an answer to its soil challenges. Sumatran lignite is rich in humic substances, the organic matter that keeps healthy soil alive.</p>
 </div>
 </section>
 
@@ -164,15 +164,12 @@ class PhoneAbout extends React.Component {
 </section>
 
 <section id="m-commitment" aria-labelledby="m-mis-title" className="px" style={{paddingTop: "48px", scrollMarginTop: "80px"}}>
-<p className="eb">Our mission</p>
-<h2 id="m-mis-title" className="h2" style={{marginTop: "14px", fontSize: "28px"}}>Four commitments <b>we hold ourselves to.</b></h2>
+<p className="eb">Mission</p>
+<h2 id="m-mis-title" className="h2" style={{marginTop: "14px", fontSize: "28px"}}>Concrete steps taken by the company</h2>
 <div style={{marginTop: "18px", position: "relative", height: "260px", borderRadius: "22px", overflow: "hidden", background: "#b9c8a4"}}><img src="/img/farmer-tree.jpg" alt="A smiling farmer reaching up to tend the branches of a fruit tree" loading="lazy" style={{position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 60%"}} /></div>
 <div style={{marginTop: "18px", borderBottom: "1px solid rgba(6,37,79,.12)"}}>
 {(v.missions || []).map((m, m_i2) => (<React.Fragment key={m_i2}>
-<div className="acc">
-<button type="button" className="acc-b" aria-expanded={m.open} onClick={m.toggle}><span className="n tnum">{m.n}</span>{m.t}<span className="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></span></button>
-{(m.open) ? (<><p className="acc-p in" style={{animationDuration: ".45s"}}>{m.b}</p></>) : null}
-</div>
+<div style={{display: "flex", gap: "16px", padding: "18px 0", borderTop: "1px solid rgba(6,37,79,.12)"}}><span className="tnum" style={{fontSize: "22px", fontWeight: "300", color: "#0070AC", width: "36px", flex: "none", lineHeight: "1.3"}}>{m.n}</span><p style={{margin: "0", fontSize: "15px", lineHeight: "1.65", color: "#342C2A"}}>{m.b}</p></div>
 </React.Fragment>))}
 </div>
 </section>
