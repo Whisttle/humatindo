@@ -76,7 +76,7 @@ class PhoneAbout extends React.Component {
       { n: '03', t: 'Our source', b: 'Lignite from Sumatra, formed by tropical weathering and high microbial activity, with a balanced 6:4 humic-to-fulvic content.' }
     ];
     const missions = [
-      ['01', 'Producing premium-quality BIOSTIMULANTS and ORGANIC FERTILIZERS with guaranteed quality standards and competitive prices to support regenerative agricultural practices.'],
+      ['01', <>Producing premium-quality <b style={{fontWeight: "700"}}>BIOSTIMULANTS</b> and <b style={{fontWeight: "700"}}>ORGANIC FERTILIZERS</b> with guaranteed quality standards and competitive prices to support regenerative agricultural practices.</>],
       ['02', 'Becoming part of the regenerative agriculture solution by restoring, repairing, and improving soil quality, while reducing reliance on synthetic fertilizers.'],
       ['03', 'Providing education and empowerment to customers regarding sustainable agricultural practices that are effective, efficient, and environmentally friendly.'],
       ['04', 'Ensuring that products and services comply with government regulations, as part of a commitment to producing agricultural products that are safe and responsible.']
