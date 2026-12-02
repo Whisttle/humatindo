@@ -139,7 +139,7 @@ class PhoneAbout extends React.Component {
 
 <section id="m-origin" aria-labelledby="m-origin-title" className="px" style={{paddingTop: "56px", scrollMarginTop: "80px"}}>
 <div className="t2" style={{display: "flex", flexDirection: "column", gap: "18px"}}>
-<div style={{display: "flex", flexDirection: "column", gap: "16px"}}><p className="eb">Our origin</p><h2 id="m-origin-title" className="h2">It began with a rock <b>beneath Sumatra.</b></h2></div>
+<div style={{display: "flex", flexDirection: "column", gap: "16px"}}><p className="eb">Our origin</p><h2 id="m-origin-title" className="h2">Extraction of lignite coal <b>formed through weathering millions of years ago</b></h2></div>
 <p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.7"}}>Humatindo was established in Riau in January 2016 on a simple conviction: Indonesia's own geology holds an answer to its soil challenges. Sumatran lignite is rich in humic substances, the organic matter that keeps healthy soil alive.</p>
 </div>
 </section>

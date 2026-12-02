@@ -388,7 +388,7 @@ class PhoneHome extends React.Component {
   renderVals() {
     const s = this.state;
     const chapters = [
-      { n: '01', t: 'It began with a rock beneath Sumatra.', b: 'Founded in Riau in January 2016, we saw that Sumatran lignite holds the humic substances that keep soil alive.', img: '/img/lignite-raw.webp', alt: 'Raw lignite from Sumatra', pos: '50% 85%' },
+      { n: '01', t: 'Extraction of lignite coal formed through weathering millions of years ago', b: 'Founded in Riau in January 2016, we saw that Sumatran lignite holds the humic substances that keep soil alive.', img: '/img/lignite-raw.webp', alt: 'Raw lignite from Sumatra', pos: '50% 85%' },
       { n: '02', t: 'From ancient lignite to living soil.', b: 'We extract humic and fulvic compounds in stages, then formulate them into complete biostimulants.', img: '/img/factory.webp', alt: 'Humatindo factory grounds in Pekanbaru', pos: '50% 45%' },
       { n: '03', t: 'Growing alongside the people who grow our food.', b: 'Regenerative agriculture shapes four commitments: quality, soil, knowledge and responsibility.', img: '/img/farmer-tree.jpg', alt: 'A smiling farmer reaching up to tend the branches of a fruit tree', pos: '50% 60%' },
       { n: '04', t: 'From Riau to the rest of Asia.', b: 'In use across Sumatra, Java, Kalimantan and Sulawesi, and exported to six Asian markets.', img: '/img/moss-blue-real.webp', alt: '', pos: '50% 50%' }
