@@ -146,7 +146,7 @@ class PhoneHome extends React.Component {
       }
       return pts;
     };
-    const exportsL = [['Malaysia', 3.14, 101.69, 16, 6], ['Thailand', 13.75, 100.5, -14, -24], ['Vietnam', 16.0, 107.8, 14, -26], ['Philippines', 14.6, 121.0, 16, 10], ['Bangladesh', 23.8, 90.4, -14, -20], ['Sri Lanka', 7.3, 80.6, -16, 4]]
+    const exportsL = [['Malaysia', 3.14, 101.69, 16, 6], ['Thailand', 13.75, 100.5, -14, -24], ['Vietnam', 16.0, 107.8, 14, -26], ['Philippines', 14.6, 121.0, 16, 10], ['Bangladesh', 23.8, 90.4, -14, -20], ['Sri Lanka', 7.3, 80.6, -16, 4], ['Taiwan', 23.7, 121.0, 16, -6], ['Japan', 35.7, 139.7, 16, -10]]
       .map((d, i) => { const v = vec(d[1], d[2]); return { name: d[0], v, lx: d[3], ly: d[4], pts: mkArc(v, 0.85, 72), off: 0.5 + i * 0.32, per: 4.2 + (i % 3) * 0.5, kind: 'x' }; });
     const domestic = [['Java', -6.2, 106.8], ['Kalimantan', -1.27, 116.8], ['Sulawesi', -5.14, 119.4]]
       .map((d, i) => { const v = vec(d[1], d[2]); return { name: d[0], v, pts: mkArc(v, 0.9, 40), off: i * 0.25, per: 3.0 + i * 0.4, kind: 'd' }; });
@@ -391,7 +391,7 @@ class PhoneHome extends React.Component {
       { n: '01', t: 'Extraction of lignite coal formed through weathering millions of years ago', b: 'Founded in Riau in January 2016, we saw that Sumatran lignite holds the humic substances that keep soil alive.', img: '/img/lignite-raw.webp', alt: 'Raw lignite from Sumatra', pos: '50% 85%' },
       { n: '02', t: 'From ancient lignite to living soil.', b: 'We extract humic and fulvic compounds in stages, then formulate them into complete biostimulants.', img: '/img/factory.webp', alt: 'Humatindo factory grounds in Pekanbaru', pos: '50% 45%' },
       { n: '03', t: 'Growing alongside the people who grow our food.', b: 'Regenerative agriculture shapes four commitments: quality, soil, knowledge and responsibility.', img: '/img/farmer-tree.jpg', alt: 'A smiling farmer reaching up to tend the branches of a fruit tree', pos: '50% 60%' },
-      { n: '04', t: 'From Riau to the rest of Asia.', b: 'In use across Sumatra, Java, Kalimantan and Sulawesi, and exported to six Asian markets.', img: '/img/moss-blue-real.webp', alt: '', pos: '50% 50%' }
+      { n: '04', t: 'From Riau to the rest of Asia.', b: 'In use across Sumatra, Java, Kalimantan and Sulawesi, and exported to eight Asian markets.', img: '/img/moss-blue-real.webp', alt: '', pos: '50% 50%' }
     ];
     const ease = (x) => 1 - Math.pow(1 - x, 3), p = ease(s.prog);
     const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -414,14 +414,14 @@ class PhoneHome extends React.Component {
       ['04', '', 'Ensuring that products and services comply with government regulations, as part of a commitment to producing agricultural products that are safe and responsible.']
     ].map((m, i) => ({ n: m[0], t: m[1], b: m[2], open: s.acc === i, toggle: () => this.setState({ acc: s.acc === i ? -1 : i }) }));
     const reachData = [
-      { t: 'Indonesia', note: 'Our products are used across Indonesia\'s main islands.', items: ['Sumatra', 'Java', 'Kalimantan', 'Sulawesi'] },
-      { t: 'Export', note: 'Exported to growers in six Asian markets.', items: ['Malaysia', 'Thailand', 'Vietnam', 'Philippines', 'Bangladesh', 'Sri Lanka'] },
+      { t: 'Indonesia', note: 'Our products are used across Indonesia\'s main islands.', items: ['Sumatra', 'Java', 'Kalimantan', 'Sulawesi', 'Nusa Tenggara'] },
+      { t: 'Export', note: 'Exported to growers in eight Asian markets.', items: ['Malaysia', 'Thailand', 'Vietnam', 'Philippines', 'Bangladesh', 'Sri Lanka', 'Taiwan', 'Japan'] },
       { t: 'Partners', note: 'We work with agribusiness and agrochemical companies across five segments.', items: ['Government projects', 'Business-to-business', 'Retail and open market', 'Plantations', 'Export partners'] }
     ];
     const reachTabs = reachData.map((d, i) => ({ t: d.t, on: s.reach === i, cls: s.reach === i ? 'sg on' : 'sg', pick: () => this.setState({ reach: i }) }));
     const footData = [
       { t: 'Company', links: [{ t: 'About us', h: '/about', tg: '_self' }, { t: 'Our story', h: '/about#origin', tg: '_self' }, { t: 'Products', h: '/products', tg: '_self' }] },
-      { t: 'Contact', links: [{ t: 'sales@humatindo.com', h: 'mailto:sales@humatindo.com', tg: '_self' }, { t: '+62 877 8386 3777', h: 'tel:+6287783863777', tg: '_self' }, { t: 'WhatsApp', h: 'https://wa.me/6287783863777', tg: '_blank' }] },
+      { t: 'Contact', links: [{ t: 'digitalbranding@humatindo.com', h: 'mailto:digitalbranding@humatindo.com', tg: '_self' }, { t: '+62 877 8386 3777', h: 'tel:+6287783863777', tg: '_self' }, { t: 'WhatsApp', h: 'https://wa.me/6287783863777', tg: '_blank' }] },
       { t: 'Follow us', links: [{ t: 'Instagram', h: 'https://www.instagram.com/bio_stimulant', tg: '_blank' }, { t: 'YouTube', h: 'https://www.youtube.com/@humatindo', tg: '_blank' }, { t: 'Facebook', h: 'https://www.facebook.com/share/1EuycTwTWW/', tg: '_blank' }, { t: 'TikTok', h: 'https://www.tiktok.com/@aph.humatindo', tg: '_blank' }] }
     ];
     const foot = footData.map((f, i) => ({ t: f.t, links: f.links, open: s.foot === i, rot: s.foot === i ? 180 : 0, toggle: () => this.setState({ foot: s.foot === i ? -1 : i }) }));
@@ -430,7 +430,7 @@ class PhoneHome extends React.Component {
     const slides = [
       { name: 'Seedling and roots at sunrise', src: '/img/grass-roots.webp', video: '' },
       { name: 'Product range on travertine plinths', src: '/img/hero-products-pedestal.webp', video: '', pos: '74% 50%' },
-      { name: 'Coal mining video', src: '/img/mining-poster.jpg', video: '/video/mining.mp4' },
+      { name: 'Raw Sumatran lignite', src: '/img/lignite-hero.webp', video: '' },
       { name: 'Farm land video', src: '/img/farmland-poster.jpg', video: '/video/farmland.mp4' }
     ].map((s, i) => ({
       vid: !!s.video, img: !s.video, pos: s.pos || '60% 50%', src: s.video || s.src, poster: s.src,
@@ -472,8 +472,8 @@ class PhoneHome extends React.Component {
 <div className="hov" style={{position: "absolute", inset: "0", background: "linear-gradient(180deg, rgba(4,22,44,.45) 0%, rgba(4,22,44,.2) 30%, rgba(4,22,44,.9) 100%)"}}></div>
 <div className="in px" style={{position: "relative", paddingTop: "120px", paddingBottom: "24px", display: "flex", flexDirection: "column", gap: "20px"}}>
 <p className="eb lt">Est. 2016 · Riau, Indonesia</p>
-<h1 id="m-hero-title" className="hero-h" style={{margin: "0", fontSize: "46px", lineHeight: "1", letterSpacing: "-.04em", fontWeight: "300", color: "#fff"}}>Leading in <span style={{fontWeight: "600"}}>Biostimulant and Organic Fertilizer</span></h1>
-<p className="hsub" style={{margin: "0", maxWidth: "560px", fontSize: "16px", lineHeight: "1.6", color: "rgba(255,255,255,.88)"}}>Converting Sumatran lignite into humic biostimulants—empowering farmers to maximize productivity while preserving soil health.</p>
+<h1 id="m-hero-title" className="hero-h" style={{margin: "0", fontSize: "min(112px, calc((100vw - 48px) / 15.6))", whiteSpace: "nowrap", lineHeight: "1", letterSpacing: "-.04em", fontWeight: "300", color: "#fff"}}>Leading <span style={{fontWeight: "600"}}>Biostimulant Company</span><br />for Asia's Regenerative Agriculture</h1>
+<p className="hsub" style={{margin: "0", maxWidth: "560px", fontSize: "clamp(12.5px, 2.4vw, 16px)", lineHeight: "1.55", color: "rgba(255,255,255,.88)"}}>Converting Sumatran lignite into humic biostimulants—empowering farmers to maximize productivity while preserving soil health.</p>
 <div style={{display: "flex", flexWrap: "wrap", gap: "10px"}}>
 <a className="btn btn-w" href="/about#origin">Discover our story</a>
 <a className="btn btn-o" href="https://www.youtube.com/watch?v=hVMLSypNfac" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>Company film</a>
@@ -487,10 +487,10 @@ class PhoneHome extends React.Component {
 <div className="t2" style={{display: "flex", flexDirection: "column", gap: "24px"}}>
 <div style={{display: "flex", flexDirection: "column", gap: "20px"}}>
 <p id="m-purpose-label" className="eb">Our purpose</p>
-<p style={{margin: "0", fontSize: "27px", lineHeight: "1.25", letterSpacing: "-.02em", fontWeight: "300", color: "#06254F"}}>Healthy soil is where every harvest begins. We exist to <span style={{color: "#0070AC", fontWeight: "400"}}>restore it</span>, helping Asia move toward <span style={{color: "#0070AC", fontWeight: "400"}}>regenerative agriculture</span> with biostimulants made from <span style={{color: "#0070AC", fontWeight: "400"}}>Indonesia's own resources.</span></p>
+<p style={{margin: "0", fontSize: "27px", lineHeight: "1.25", letterSpacing: "-.02em", fontWeight: "300", color: "#06254F"}}><span style={{color: "#0070AC", fontWeight: "400"}}>Regenerative agriculture</span> is where every harvest begins. We empower growers across Asia to <span style={{color: "#0070AC", fontWeight: "400"}}>rebuild healthy soil</span>, cultivate resilient crops, and reduce pesticide residue using biostimulant crafted from <span style={{color: "#0070AC", fontWeight: "400"}}>Indonesia's rich natural resources.</span></p>
 </div>
 <figure style={{margin: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "10px"}}>
-<canvas ref={v.setGlobe} role="img" aria-label="Interactive globe: a signal spreads from Pekanbaru, Sumatra, with routes to Malaysia, Thailand, Vietnam, the Philippines, Sri Lanka and Bangladesh. Drag to rotate." style={{display: "block", width: "100%", maxWidth: "520px", aspectRatio: "1 / 1", touchAction: "pan-y", cursor: "grab"}}></canvas>
+<canvas ref={v.setGlobe} role="img" aria-label="Interactive globe: a signal spreads from Pekanbaru, Sumatra, with routes to Malaysia, Thailand, Vietnam, the Philippines, Taiwan, Japan, Sri Lanka and Bangladesh. Drag to rotate." style={{display: "block", width: "100%", maxWidth: "520px", aspectRatio: "1 / 1", touchAction: "pan-y", cursor: "grab"}}></canvas>
 <figcaption style={{display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "36px", padding: "0 14px", borderRadius: "999px", background: "#fff", fontSize: "13px", color: "#06254F", boxShadow: "0 10px 24px -18px rgba(6,37,79,.5)"}}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-3a2 2 0 0 1 3-2l1 1" /></svg>Drag the globe to explore</figcaption>
 </figure>
 </div>
@@ -500,7 +500,7 @@ class PhoneHome extends React.Component {
 <div style={{display: "flex", flexDirection: "column", gap: "18px", maxWidth: "760px"}}>
 <p className="eb">Who we are</p>
 <h2 id="m-who-title" style={{margin: "0", fontSize: "22px", lineHeight: "1.35", letterSpacing: "-.015em", fontWeight: "300", color: "#06254F"}}>PT Artha Prima Humatindo (APH) is a private Indonesian company that produces complete biostimulant formulations combining humic compounds, amino compounds, seaweed extract and essential micronutrients. We also produce humic and humin organic fertilisers.</h2>
-<p style={{margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#57504D"}}>The company was founded in Riau in January 2016, with a biostimulant production capacity of up to 5,000,000 litres. Our products are used across Indonesia and exported to Malaysia, Thailand, Vietnam, the Philippines, Bangladesh, Sri Lanka and Japan.</p>
+<p style={{margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#57504D"}}>The company was founded in Riau in January 2016, with a biostimulant production capacity of up to 5,000,000 litres. Our products are used across Indonesia and exported to Malaysia, Thailand, Vietnam, the Philippines, Bangladesh, Sri Lanka, Taiwan and Japan.</p>
 <p style={{margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#57504D"}}>We pioneered biostimulants made from a local raw material, Sumatran lignite rock. It is a renewable production input and a complete, cost-effective solution to many of farming's challenges and the effects of climate change, on the way to regenerative agriculture.</p>
 </div>
 <figure style={{margin: "24px 0 0", display: "flex", flexDirection: "column", gap: "10px"}}>
@@ -523,7 +523,7 @@ class PhoneHome extends React.Component {
 <p style={{margin: "0", fontSize: "15.5px", lineHeight: "1.65", color: "rgba(255,255,255,.86)"}}>For government programmes, plantations, distributors and export partners.</p>
 <div style={{display: "flex", flexDirection: "column", gap: "10px"}}>
 <a className="btn btn-w" href="tel:+6287783863777">Call +62 877 8386 3777</a>
-<a className="btn btn-o" href="mailto:sales@humatindo.com">sales@humatindo.com</a>
+<a className="btn btn-o" href="mailto:digitalbranding@humatindo.com">digitalbranding@humatindo.com</a>
 </div>
 <div style={{display: "grid", gap: "14px", paddingTop: "8px"}}>
 <a href="https://maps.app.goo.gl/YcrkyjtnGGWVeqXS7" target="_blank" rel="noopener" style={{display: "flex", gap: "12px", alignItems: "flex-start", paddingTop: "14px", borderTop: "1px solid rgba(255,255,255,.25)", color: "#fff", textDecoration: "none"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FE0FF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex: "none", marginTop: "2px"}}><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg><span style={{fontSize: "14.5px", lineHeight: "1.55"}}><strong style={{display: "block", fontSize: "12px", letterSpacing: ".12em", color: "#9FE0FF"}}>HEAD OFFICE · OPEN IN MAPS</strong>Jl. Riau No. 18, Air Hitam, Payung Sekaki, Pekanbaru, Riau 28291</span></a>
@@ -547,7 +547,7 @@ class PhoneHome extends React.Component {
 </footer>
 
 <nav aria-label="Quick contact" className={v.barCls}>
-<a className="btn btn-on" href="https://wa.me/6287783863777" target="_blank" rel="noopener" style={{padding: "0 12px"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z" /></svg>WhatsApp</a>
+<a className="btn btn-on" href="https://wa.me/6287783863777" target="_blank" rel="noopener" style={{padding: "0 12px"}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z" /></svg>WhatsApp</a><a className="btn btn-on" href="https://line.me/R/ti/p/~humatindo" target="_blank" rel="noopener" style={{padding: "0 12px"}}>LINE</a>
 <a className="btn btn-p" href="#m-contact" style={{padding: "0 12px"}}>Contact us</a>
 </nav>
 </div></>);

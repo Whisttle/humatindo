@@ -252,13 +252,13 @@ class StoryProducts extends React.Component {
 <p style={{margin: "0", fontSize: "clamp(17px, 1.4vw, 19px)", lineHeight: "1.65", color: "rgba(255,255,255,.88)"}}>Premium and Advanced biostimulants, each built on humic compounds extracted from Sumatran lignite and made under ISO 9001:2015 quality management.</p>
 <div style={{display: "flex", flexWrap: "wrap", gap: "12px"}}>
 <a className="btn btn-w" href="#range">Browse the range</a>
-<a className="btn btn-o" href="#request">Ask for a recommendation</a>
+<a className="btn btn-o" href="#request">Ask for a technical recommendation</a>
 </div>
 </div>
 <div className="hide-md in" style={{animationDelay: ".15s", position: "relative", height: "460px", display: "flex", alignItems: "flex-end", justifyContent: "center"}}>
 <div style={{display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(-7deg)", marginRight: "-26px", marginBottom: "40px"}}><div className="float" style={{animationDelay: "-2s"}}><img className="fade" onLoad={v.onImg} src="/img/p-kasimulan.webp" alt="KASIMULAN 500 mL" style={{height: "280px", width: "auto", display: "block", filter: "drop-shadow(0 22px 20px rgba(6,37,79,.28))"}} /></div><div className="gshadow" style={{width: "120px", animationDelay: "-2s"}}></div></div>
 <div style={{position: "relative", zIndex: "2", display: "flex", flexDirection: "column", alignItems: "center"}}><div className="float"><img className="fade" onLoad={v.onImg} src="/img/p-microhumic.webp" alt="MICROHUMIC 500 mL" style={{height: "340px", width: "auto", display: "block", filter: "drop-shadow(0 26px 22px rgba(6,37,79,.3))"}} /></div><div className="gshadow" style={{width: "150px"}}></div></div>
-<div style={{display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(7deg)", marginLeft: "-26px", marginBottom: "50px"}}><div className="float" style={{animationDelay: "-4s"}}><img className="fade" onLoad={v.onImg} src="/img/p-silikamat.webp" alt="SILIKAMAT 500 mL" style={{height: "280px", width: "auto", display: "block", filter: "drop-shadow(0 22px 20px rgba(6,37,79,.28))"}} /></div><div className="gshadow" style={{width: "120px", animationDelay: "-4s"}}></div></div>
+<div style={{display: "flex", flexDirection: "column", alignItems: "center", transform: "rotate(7deg)", marginLeft: "-26px", marginBottom: "50px"}}><div className="float" style={{animationDelay: "-4s"}}><img className="fade" onLoad={v.onImg} src="/img/p-calsilik.webp" alt="CALSILIK 500 mL" style={{height: "280px", width: "auto", display: "block", filter: "drop-shadow(0 22px 20px rgba(6,37,79,.28))"}} /></div><div className="gshadow" style={{width: "120px", animationDelay: "-4s"}}></div></div>
 </div>
 </div>
 </section>
@@ -372,7 +372,7 @@ class StoryProducts extends React.Component {
 <p style={{margin: "0", maxWidth: "520px", fontSize: "17px", lineHeight: "1.7", color: "rgba(255,255,255,.86)"}}>Tell us your crop and its stage of growth. Our team will recommend a formulation and send you the product sheet.</p>
 <div style={{display: "flex", flexWrap: "wrap", gap: "12px"}}>
 <a className="btn btn-w" href={v.waHref} target="_blank" rel="noopener">Chat on WhatsApp</a>
-<a className="btn btn-o" href="mailto:sales@humatindo.com">sales@humatindo.com</a>
+<a className="btn btn-o" href="mailto:digitalbranding@humatindo.com">digitalbranding@humatindo.com</a>
 </div>
 </div>
 <div className="hide-md" style={{display: "flex", justifyContent: "center", alignItems: "flex-end"}}>
@@ -392,7 +392,7 @@ class StoryProducts extends React.Component {
 </div>
 <nav aria-label="Company" style={{display: "flex", flexDirection: "column", gap: "4px"}}><h3 style={{margin: "0 0 8px", fontSize: "13px", fontWeight: "600", letterSpacing: ".1em", textTransform: "uppercase", color: "#06254F"}}>Company</h3><a className="fl" href="/about">About us</a><a className="fl" href="/">Our story</a><a className="fl" href="/about">Vision and mission</a></nav>
 <nav aria-label="Products" style={{display: "flex", flexDirection: "column", gap: "4px"}}><h3 style={{margin: "0 0 8px", fontSize: "13px", fontWeight: "600", letterSpacing: ".1em", textTransform: "uppercase", color: "#06254F"}}>Products</h3><a className="fl" href="#range">Premium biostimulant</a><a className="fl" href="#adv-title">Advanced biostimulant</a></nav>
-<nav aria-label="Contact" style={{display: "flex", flexDirection: "column", gap: "4px"}}><h3 style={{margin: "0 0 8px", fontSize: "13px", fontWeight: "600", letterSpacing: ".1em", textTransform: "uppercase", color: "#06254F"}}>Contact</h3><a className="fl" href="mailto:sales@humatindo.com">sales@humatindo.com</a><a className="fl tnum" href="tel:+6287783863777">+62 877 8386 3777</a><a className="fl" href={v.waHref} target="_blank" rel="noopener">WhatsApp</a></nav>
+<nav aria-label="Contact" style={{display: "flex", flexDirection: "column", gap: "4px"}}><h3 style={{margin: "0 0 8px", fontSize: "13px", fontWeight: "600", letterSpacing: ".1em", textTransform: "uppercase", color: "#06254F"}}>Contact</h3><a className="fl" href="mailto:digitalbranding@humatindo.com">digitalbranding@humatindo.com</a><a className="fl tnum" href="tel:+6287783863777">+62 877 8386 3777</a><a className="fl" href={v.waHref} target="_blank" rel="noopener">WhatsApp</a></nav>
 <nav aria-label="Follow us" style={{display: "flex", flexDirection: "column", gap: "4px"}}><h3 style={{margin: "0 0 8px", fontSize: "13px", fontWeight: "600", letterSpacing: ".1em", textTransform: "uppercase", color: "#06254F"}}>Follow us</h3><a className="fl" href="https://www.instagram.com/bio_stimulant" target="_blank" rel="noopener">Instagram</a><a className="fl" href="https://www.youtube.com/@humatindo" target="_blank" rel="noopener">YouTube</a><a className="fl" href="https://www.facebook.com/share/1EuycTwTWW/" target="_blank" rel="noopener">Facebook</a><a className="fl" href="https://www.tiktok.com/@aph.humatindo" target="_blank" rel="noopener">TikTok</a></nav>
 </div>
 <div style={{paddingTop: "24px", borderTop: "1px solid rgba(6,37,79,.12)", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "16px", fontSize: "13px", color: "#57504D"}}>

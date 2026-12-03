@@ -71,7 +71,7 @@
 .m-home .car > *{flex-basis:46%}
 .m-home .t2{display:grid!important;grid-template-columns:1fr 1fr;gap:24px 40px;align-items:center}
 .m-home .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.m-home .hero-h{font-size:68px!important}
+.m-home .hero-h{font-size:min(68px, calc((100vw - 48px) / 15.6))!important}
 .m-home .bar{left:50%;right:auto;width:440px;margin-left:-220px}}
 @media (prefers-reduced-motion:reduce){.m-home .in{animation:none}
 .m-home .car{scroll-behavior:auto}}

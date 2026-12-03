@@ -44,7 +44,7 @@ export default function Footer({ lang = 'en', onCookies }) {
           </nav>
           <nav aria-label={t.contact}>
             <a className="hf-link" href={WA + encodeURIComponent(t.wa)} target="_blank" rel="noopener">WhatsApp<i></i></a>
-            <a className="hf-link" href="mailto:sales@humatindo.com">sales@humatindo.com<i></i></a>
+            <a className="hf-link" href="mailto:digitalbranding@humatindo.com">digitalbranding@humatindo.com<i></i></a>
             <a className="hf-link" href="tel:+6287783863777">+62 877 8386 3777<i></i></a>
             <button type="button" className="hf-link" onClick={onCookies}>{t.cookies}<i></i></button>
           </nav>

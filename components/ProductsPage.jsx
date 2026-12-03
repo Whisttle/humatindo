@@ -317,7 +317,7 @@ class ProductsPage extends React.Component {
 <div style={{marginTop: "28px", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center"}}><a className="btn btn-p" href={v.waHref} target="_blank" rel="noopener">{v.t.req.wa}<svg className="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path>
 </svg>
 </a>
-<a className="link" href="mailto:sales@humatindo.com">sales@humatindo.com</a>
+<a className="link" href="mailto:digitalbranding@humatindo.com">digitalbranding@humatindo.com</a>
 </div>
 </div>
 <div className="hide-md" style={{display: "flex", justifyContent: "center", alignItems: "flex-end"}}><img className="fade" onLoad={v.onImg} src="/img/apri-point.webp" alt="" style={{height: "380px", width: "auto", display: "block"}} />

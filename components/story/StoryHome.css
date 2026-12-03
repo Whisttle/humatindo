@@ -95,3 +95,5 @@
 @media (max-width:860px){.story-home .iso-b{position:static!important;align-self:flex-start;margin-top:-48px}}
 .story-home .hero .hov{transition:opacity .9s ease}
 .story-home .hero #hero-title,.story-home .hero .hsub,.story-home .hero .eb{transition:color .6s ease}
+/* Desktop and laptop: shrink the purpose globe so it doesn't cover the "Who we are" text */
+@media (min-width:1041px){.story-home .rv.scrolly .pur-globe{--gw:min(78%,calc(80vh + 220px));top:calc(52vh - var(--gw) / 2);right:calc(var(--gw) * -0.38)}}
